@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ArrowTopRightOnSquareIcon, DocumentTextIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { BourseSimulator } from '@/components/bourse/BourseSimulator';
-import { BOURSE_SERIES_BONUS, BONUS, MOYENNE_TRANCHES, SCOLARITE_OPTIONS } from '@/lib/bourse';
+import { BaremeBourse } from '@/components/bourse/BaremeBourse';
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
@@ -57,48 +57,7 @@ export default function BoursesPage() {
 
         <BourseSimulator />
 
-        <Card title="Le barème d’attribution">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700 dark:text-slate-200">
-            <div>
-              <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">1. Moyenne au baccalauréat</h3>
-              <ul className="space-y-1">
-                {MOYENNE_TRANCHES.map((t) => (
-                  <li key={t.value} className="flex justify-between gap-3"><span>{t.label}</span><span className="font-bold">{t.points} pt{t.points > 1 ? 's' : ''}</span></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">2. Durée de la scolarité au secondaire</h3>
-              <ul className="space-y-1">
-                {SCOLARITE_OPTIONS.map((s) => (
-                  <li key={s.value} className="flex justify-between gap-3"><span>{s.value} ans</span><span className="font-bold">{s.points} pt{s.points > 1 ? 's' : ''}</span></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">3. Bonifications</h3>
-              <ul className="space-y-1">
-                <li className="flex justify-between gap-3"><span>Bachelière (genre féminin)</span><span className="font-bold">+{BONUS.fille} pt</span></li>
-                <li className="flex justify-between gap-3"><span>Orphelin(e) de père ou de mère</span><span className="font-bold">+{BONUS.orphelin} pts</span></li>
-                <li className="flex justify-between gap-3"><span>Série scientifique ou technique</span><span className="font-bold">+{BONUS.serieScientifique} pts</span></li>
-              </ul>
-              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Séries concernées : {BOURSE_SERIES_BONUS.join(', ')}.</p>
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">4. Résultat</h3>
-              <ul className="space-y-1">
-                <li><span className="font-bold">Moins de 6 points</span> : pas de bourse à l’entrée</li>
-                <li><span className="font-bold">6 points</span> : demi-bourse</li>
-                <li><span className="font-bold">7 points et plus</span> : bourse entière</li>
-              </ul>
-            </div>
-          </div>
-          <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
-            La bourse entière est aussi accordée aux bénéficiaires d’une demi-bourse qui passent en classe supérieure ; la demi-bourse, aux étudiants
-            sans bourse qui passent en classe supérieure. <strong>Le redoublement entraîne la perte d’une demi-bourse.</strong> Les trousseaux sont versés
-            à tous les étudiants réguliers maliens inscrits ; les allocations de vacances, aux boursiers et demi-boursiers.
-          </p>
-        </Card>
+        <BaremeBourse />
 
         <Card title="Les pièces à fournir">
           <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-200">
