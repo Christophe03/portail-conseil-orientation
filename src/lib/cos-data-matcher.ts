@@ -158,12 +158,12 @@ export function normalizeUserQuery(userMessage: string): string {
 }
 
 /** Minuscule + suppression des accents, pour comparer « Ségou » et « segou ». */
-function fold(text: string): string {
-  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+export function fold(text: string): string {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
 /** Test d'un mot-clé en mot entier (évite que « ia » corresponde à « social »). */
-function hasKeyword(foldedText: string, keyword: string): boolean {
+export function hasKeyword(foldedText: string, keyword: string): boolean {
   const kw = fold(keyword).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(^|[^a-z0-9])${kw}([^a-z0-9]|$)`).test(foldedText);
 }
@@ -176,7 +176,7 @@ export function extractFees(frais?: string): string | undefined {
 }
 
 // Mots-clés de localisation
-const CITY_KEYWORDS: Record<string, string[]> = {
+export const CITY_KEYWORDS: Record<string, string[]> = {
   bamako: ['bamako', 'aci', 'hamdallaye', 'sogoniko', 'sébénikoro', 'djélibougou', 'quinzambougou', 'boulkassoumbougou', 'banankabougou', 'magnambougou', 'niamakoro', 'hippodrome', 'bacodjicoroni', 'djicoroni', 'kalabancoura', 'kalabancoro', 'yirimadio', 'sotuba', 'sénou', 'kabala', 'daoudabougou', 'badalabougou', 'lafiabougou', 'missira', 'faladié'],
   kati: ['kati'],
   ségou: ['ségou'],
@@ -191,7 +191,7 @@ const CITY_KEYWORDS: Record<string, string[]> = {
 };
 
 // Mots-clés de domaines (recherchés dans les noms d'établissements, facultés, licences et débouchés)
-const DOMAIN_KEYWORDS: Record<string, string[]> = {
+export const DOMAIN_KEYWORDS: Record<string, string[]> = {
   santé: ['santé', 'médecine', 'pharmacie', 'infirmier', 'infirmière', 'sage-femme', 'médical', 'médicale', 'odonto-stomatologie', 'socio sanitaires', 'paramédical'],
   informatique: ['informatique', 'génie logiciel', 'réseau', 'réseaux', 'cyber', 'cybersécurité', 'programmeur', 'programmation', 'développeur', 'data', 'numérique', 'télécommunications', 'digital'],
   gestion: ['gestion', 'commerce', 'finance', 'finances', 'comptabilité', 'management', 'business', 'marketing', 'banque', 'entreprise', 'comptable', 'économie', 'économiques', 'audit'],

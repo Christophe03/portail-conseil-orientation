@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Button } from '@/components/ui/Button';
+import { OrientationForm } from '@/components/orientation/OrientationForm';
 import { APP_DOWNLOAD_URL } from '@/lib/app-links';
 import { 
   DevicePhoneMobileIcon,
@@ -50,7 +50,7 @@ export function HeroSection() {
               transition={{ duration: 0.5 }}
               className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#13508f] dark:text-white tracking-tight leading-[1.15] mb-6 text-balance"
             >
-              Construisez votre avenir universitaire au Mali avec <span className="text-[#3b9df8]">l'aide de l'IA</span>
+              Où étudier après le Bac ? <span className="text-[#3b9df8]">Trouvez votre formation au Mali</span>
             </motion.h1>
 
             {/* Subtitle / Description */}
@@ -60,40 +60,35 @@ export function HeroSection() {
               transition={{ duration: 0.5 }}
               className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-2xl"
             >
-              Explorez l'annuaire de plus de 190 universités, facultés et instituts agréés au Mali. 
-              Découvrez les débouchés de votre série du Bac et laissez le conseiller intelligent vous orienter vers votre vocation.
+              Choisissez votre série et le domaine qui vous attire : universités publiques et écoles privées,
+              conditions d'accès, frais d'inscription et licences, en un clic.
             </motion.p>
 
-            {/* Action Buttons */}
+            {/* « Je trouve ma formation » : la réponse d'abord, l'application ensuite */}
             <motion.div
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10"
+              className="mb-4 max-w-2xl"
             >
-              <Button
-                asChild
-                size="lg"
-                className="rounded-xl bg-[#13508f] text-white font-semibold hover:bg-[#0e4379] shadow-md hover:shadow-lg dark:bg-[#3b9df8] dark:text-white dark:hover:bg-[#2589ec] transition-all flex items-center justify-center px-6 py-3.5 min-h-[48px]"
-              >
-                <a href={APP_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
-                  <DevicePhoneMobileIcon className="h-5 w-5 mr-2.5" />
-                  Télécharger l'Application
-                </a>
-              </Button>
-
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="rounded-xl border-2 border-[#13508f]/25 dark:border-[#3b9df8]/40 bg-white/80 dark:bg-slate-800/60 text-[#13508f] dark:text-[#7cc5fb] hover:bg-[#13508f]/5 dark:hover:bg-[#3b9df8]/10 font-semibold transition-all flex items-center justify-center px-6 py-3.5 min-h-[48px]"
-              >
-                <Link href="/universites">
-                  <AcademicCapIcon className="h-5 w-5 mr-2.5 text-[#3b9df8]" />
-                  Explorer les Universités
-                </Link>
-              </Button>
+              <OrientationForm variant="hero" />
             </motion.div>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-10 text-sm font-semibold">
+              <Link href="/universites" className="inline-flex items-center gap-1.5 text-[#13508f] dark:text-[#7cc5fb] hover:underline">
+                <AcademicCapIcon className="h-4 w-4 text-[#3b9df8]" />
+                Parcourir toutes les universités
+              </Link>
+              <a
+                href={APP_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-[#13508f] dark:hover:text-white hover:underline"
+              >
+                <DevicePhoneMobileIcon className="h-4 w-4" />
+                Application Android gratuite
+              </a>
+            </div>
 
             {/* Stats Row */}
             <motion.div
@@ -120,7 +115,7 @@ export function HeroSection() {
             initial={false}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-5 flex justify-center"
+            className="lg:col-span-5 hidden sm:flex justify-center"
           >
             <div className="relative w-full max-w-[360px] sm:max-w-[400px]">
               {/* Soft decorative glow behind phone using logo dual-blue */}

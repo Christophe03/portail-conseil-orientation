@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { slugify } from '@/lib/utils';
+import { normalizeCity } from '@/lib/cities';
 import { 
   MapPinIcon, 
   MagnifyingGlassIcon, 
@@ -37,26 +38,6 @@ type Privee = {
 };
 
 const TOP_CITIES = ['Toutes les villes', 'Bamako', 'Kati', 'Ségou', 'Sikasso', 'Kayes'];
-
-const bamakoRegex = /(bamako|hamdallaye|aci|sogoniko|sébénikoro|djélibougou|quinzambougou|boulkassoumbougou|banankabougou|magnambougou|niamakoro|hippodrome|bacodjicoroni|kalabancoura|kalabancoro|yirimadio|sotuba|sénou|kabala)/i;
-
-function normalizeCity(loc?: any): string {
-  const str = String(loc || '').trim();
-  if (!str) return 'Non renseignée';
-  const l = str.toLowerCase();
-  if (bamakoRegex.test(l)) return 'Bamako';
-  if (l.includes('kati')) return 'Kati';
-  if (l.includes('ségou') || l.includes('segou')) return 'Ségou';
-  if (l.includes('kayes')) return 'Kayes';
-  if (l.includes('sikasso')) return 'Sikasso';
-  if (l.includes('mopti')) return 'Mopti';
-  if (l.includes('gao')) return 'Gao';
-  if (l.includes('tombouctou')) return 'Tombouctou';
-  if (l.includes('koutiala')) return 'Koutiala';
-  if (l.includes('kita')) return 'Kita';
-  if (l.includes('koulikoro')) return 'Koulikoro';
-  return str;
-}
 
 function getInitials(sigle?: any, nom?: string): string {
   const str = String(sigle || nom || '').trim();
