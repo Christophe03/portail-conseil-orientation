@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import series from '@/data/series_mali.json';
-import { formatDate, slugify } from '@/lib/utils';
+import { permanentRedirect } from 'next/navigation';
+import { facultyAnchor, legacySlugify, slugify } from '@/lib/utils';
+import { extractFees } from '@/lib/cos-data-matcher';
 import { BackLink } from '@/components/ui/BackLink';
 import { ShareButton } from '@/components/ui/ShareButton';
+import { ScrollToHash } from '@/components/ui/ScrollToHash';
 import { BreadcrumbStructuredData, UniversityStructuredData } from '@/components/seo/StructuredData';
 import { 
   BuildingLibraryIcon, 
@@ -39,14 +42,6 @@ function findContext(serieSlug: string, univSlug: string): { serie?: Serie; univ
   return { serie, univ };
 }
 
-function getDynamicLastModified(universityName: string) {
-  const signature = JSON.stringify({ name: universityName });
-  const hash = Array.from(signature).reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const date = new Date('2024-01-01T00:00:00.000Z');
-  date.setDate(date.getDate() + (hash % 365));
-  return date;
-}
-
 export async function generateStaticParams() {
   const params: { serie: string; universite: string }[] = [];
   for (const s of data) {
@@ -80,6 +75,11 @@ export function generateMetadata({ params }: { params: { serie: string; universi
 
 export default function UniversiteFacultesPage({ params }: { params: { serie: string; universite: string } }) {
   const { serie, univ } = findContext(params.serie, params.universite);
+  if (serie && !univ) {
+    // Ancienne URL sans les lettres accentuées (« universit-de-sgou ») : rediriger vers l'adresse actuelle
+    const legacy = serie.universite?.find((u) => legacySlugify(u.nom) === params.universite);
+    if (legacy) permanentRedirect(`/universites/publiques/${params.serie}/${slugify(legacy.nom)}`);
+  }
   if (!serie || !univ) {
     return (
       <div className="min-h-screen bg-slate-50/70 dark:bg-[#0a192f] pt-28 pb-16 sm:pt-36">
@@ -95,7 +95,21 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
 
   const faculties: Fac[] = Array.isArray(univ.fac) ? univ.fac : [];
   const totalLicences = faculties.reduce((acc, f) => acc + (f.licence?.length || 0), 0);
-  const lastModifiedDate = getDynamicLastModified(univ.nom);
+  const feeValues = faculties
+    .map((f) => extractFees(f.frais))
+    .filter((x): x is string => Boolean(x && /FCFA$/.test(x)))
+    .map((x) => Number(x.replace(/\D/g, '')))
+    .filter((n) => n > 0);
+  const formatFcfa = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} FCFA`;
+  const minFee = feeValues.length ? Math.min(...feeValues) : 0;
+  const maxFee = feeValues.length ? Math.max(...feeValues) : 0;
+  const feeSummary = !feeValues.length
+    ? 'Voir chaque faculté'
+    : minFee === maxFee
+      ? formatFcfa(minFee)
+      : `De ${formatFcfa(minFee)} à ${formatFcfa(maxFee)} selon la faculté`;
+  const noExamCount = faculties.filter((f) => /sans concours/i.test(f.condition || '')).length;
+  const examCount = faculties.filter((f) => /sur concours|concours/i.test(f.condition || '') && !/sans concours/i.test(f.condition || '')).length;
   const directAnswer = `${univ.nom} est une université publique d'État malienne accueillant les bacheliers de la série ${serie.nom}. Retrouvez ci-dessous la liste intégrale de ses facultés et instituts ouverts, leurs critères d'admission, le barème des frais d'inscription ainsi que l'ensemble des licences et opportunités professionnelles répertoriées.`;
 
   // Other universities in the same serie for quick switching
@@ -121,6 +135,7 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
           description={directAnswer}
           url={`/universites/publiques/${params.serie}/${params.universite}`}
         />
+        <ScrollToHash />
         {/* Breadcrumb & Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <nav aria-label="Fil d'Ariane" className="flex min-w-0 flex-wrap items-center gap-y-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -205,19 +220,57 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
             </div>
 
             {/* Contextual overview */}
-            <div className="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-[#0a192f] border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
+            <div className="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-[#0a192f] border border-slate-200/80 dark:border-slate-800 hidden sm:flex items-start gap-3">
               <SparklesIcon className="w-5 h-5 text-[#3B9DF8] flex-shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                   {directAnswer}
                 </p>
-                <p className="text-[11px] text-slate-400 mt-2">
-                  Dernière mise à jour : {formatDate(lastModifiedDate)}
-                </p>
               </div>
             </div>
           </div>
         </div>
+
+        {/* En bref + sommaire : l'essentiel sans faire défiler 20 écrans */}
+        {faculties.length > 0 && (
+          <section aria-labelledby="en-bref" className="mb-8 rounded-2xl border border-[#13508F]/20 dark:border-[#3B9DF8]/25 bg-white dark:bg-[#112240] p-4 sm:p-6 shadow-card">
+            <h2 id="en-bref" className="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-3">En bref</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5 text-sm">
+              <li className="rounded-xl bg-slate-50 dark:bg-[#0a192f] p-3">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Inscription</span>
+                <span className="font-bold text-slate-900 dark:text-white">
+                  {feeSummary}
+                </span>
+              </li>
+              <li className="rounded-xl bg-slate-50 dark:bg-[#0a192f] p-3">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Accès</span>
+                <span className="font-bold text-slate-900 dark:text-white">
+                  {noExamCount > 0 && `${noExamCount} sans concours`}
+                  {noExamCount > 0 && examCount > 0 && ' · '}
+                  {examCount > 0 && `${examCount} sur concours`}
+                  {noExamCount === 0 && examCount === 0 && 'Sur dossier, voir chaque faculté'}
+                </span>
+              </li>
+              <li className="rounded-xl bg-slate-50 dark:bg-[#0a192f] p-3">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Candidature</span>
+                <a href="#campus-mali" className="font-bold text-[#13508F] dark:text-[#3B9DF8] hover:underline">Sur Campus Mali</a>
+              </li>
+            </ul>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Aller à une faculté</h3>
+            <nav aria-label="Facultés" className="flex flex-wrap gap-2">
+              {faculties.map((f) => (
+                <a
+                  key={facultyAnchor(f)}
+                  href={`#${facultyAnchor(f)}`}
+                  className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#13508F]/10 dark:bg-[#3B9DF8]/15 text-[#13508F] dark:text-[#7cc5fb] hover:bg-[#13508F] hover:text-white transition-colors"
+                >
+                  {f.abre || f.nom}
+                  <span className="ml-1 font-normal opacity-70">({f.licence?.length || 0})</span>
+                </a>
+              ))}
+            </nav>
+          </section>
+        )}
 
         {/* Faculties List */}
         <div className="mb-10">
@@ -244,7 +297,8 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
               {faculties.map((f, idx) => (
                 <div
                   key={idx}
-                  className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#112240] p-6 sm:p-7 shadow-card hover:border-[#13508F]/30 dark:hover:border-[#3B9DF8]/30 transition-all duration-200"
+                  id={facultyAnchor(f)}
+                  className="scroll-mt-28 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#112240] p-4 sm:p-7 shadow-card hover:border-[#13508F]/30 dark:hover:border-[#3B9DF8]/30 transition-all duration-200"
                 >
                   {/* Faculty Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-5 border-b border-slate-100 dark:border-slate-800">
@@ -281,7 +335,10 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
                         <BanknotesIcon className="w-5 h-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
                         <div>
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">Frais d'inscription / Scolarité</span>
-                          <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">{f.frais}</span>
+                          {extractFees(f.frais) && /FCFA$/.test(extractFees(f.frais) || '') && (
+                            <span className="block text-base font-black text-slate-900 dark:text-white">{extractFees(f.frais)}</span>
+                          )}
+                          <span className="text-xs text-slate-600 dark:text-slate-300">{f.frais}</span>
                         </div>
                       </div>
                     )}
@@ -312,12 +369,13 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
                               </div>
 
                               {l.debouche && l.debouche.length > 0 && (
-                                <div className="mt-3 pt-3 border-t border-slate-200/60 dark:border-slate-800/80">
-                                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1 mb-2">
-                                    <BriefcaseIcon className="w-3.5 h-3.5 text-[#3B9DF8]" />
-                                    Débouchés professionnels :
-                                  </span>
-                                  <div className="flex flex-wrap gap-1.5">
+                                <details className="group/deb mt-2">
+                                  <summary className="cursor-pointer list-none text-xs font-semibold text-[#13508F] dark:text-[#3B9DF8] flex items-center gap-1 [&::-webkit-details-marker]:hidden">
+                                    <BriefcaseIcon className="w-3.5 h-3.5" />
+                                    <span className="group-open/deb:hidden">Voir les {l.debouche.length} débouchés</span>
+                                    <span className="hidden group-open/deb:inline">Masquer les débouchés</span>
+                                  </summary>
+                                  <div className="mt-2 flex flex-wrap gap-1.5">
                                     {l.debouche.map((d, dIdx) => (
                                       <span
                                         key={dIdx}
@@ -327,7 +385,7 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
                                       </span>
                                     ))}
                                   </div>
-                                </div>
+                                </details>
                               )}
                             </div>
                           </div>
@@ -342,7 +400,7 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
         </div>
 
         {/* Campus Mali Official Portal Reminder Box */}
-        <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#13508F] to-[#0e3a6a] text-white shadow-xl mb-10">
+        <div id="campus-mali" className="scroll-mt-28 rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#13508F] to-[#0e3a6a] text-white shadow-xl mb-10">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold">
