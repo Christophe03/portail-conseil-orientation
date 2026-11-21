@@ -11,13 +11,15 @@ import { useTheme } from '@/components/providers/ThemeProvider';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Button } from '@/components/ui/Button';
 import { APP_DOWNLOAD_URL } from '@/lib/app-links';
+import { GlobalSearch } from '@/components/search/GlobalSearch';
 
+// Les besoins des élèves d'abord ; « lgOnly » masque l'entrée sous 1280 px (barre trop étroite).
 const navigation = [
-  { name: 'Accueil', href: '/' },
-  { name: 'Télécharger', href: '/download' },
+  { name: 'Trouver ma formation', href: '/orientation' },
   { name: 'Universités', href: '/universites' },
-  { name: 'Documentation', href: '/docs' },
-  { name: 'À propos', href: '/about' },
+  { name: 'Télécharger', href: '/download' },
+  { name: 'Aide', href: '/support', lgOnly: true },
+  { name: 'À propos', href: '/about', lgOnly: true },
 ];
 
 export function Header() {
@@ -201,7 +203,7 @@ export function Header() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`px-3.5 py-1.5 text-sm rounded-full transition-all duration-200 font-medium ${
+                    className={`${item.lgOnly ? 'hidden xl:inline-block' : ''} whitespace-nowrap px-3 py-1.5 text-sm rounded-full transition-all duration-200 font-medium ${
                       isActive
                         ? 'bg-white text-[#13508f] font-bold shadow-xs dark:bg-[#112240] dark:text-[#3b9df8] dark:shadow-none'
                         : 'text-slate-600 hover:text-[#13508f] dark:text-slate-300 dark:hover:text-white'
@@ -213,7 +215,8 @@ export function Header() {
               })}
             </div>
 
-            <div className="hidden items-center space-x-3 md:flex">
+            <div className="hidden items-center space-x-2 lg:space-x-3 md:flex">
+              <GlobalSearch />
               <ThemeToggle />
               <Button
                 asChild
@@ -221,12 +224,14 @@ export function Header() {
                 className="rounded-xl bg-[#13508f] text-white font-semibold hover:bg-[#0e4379] dark:bg-[#3b9df8] dark:text-white dark:hover:bg-[#2589ec] shadow-sm transition-all px-4 py-2 hover:shadow-md"
               >
                 <a href={APP_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
-                  Télécharger l'App
+                  <span className="xl:hidden">L'App</span>
+                  <span className="hidden xl:inline">Télécharger l'App</span>
                 </a>
               </Button>
             </div>
 
-            <div className="flex items-center space-x-2 md:hidden">
+            <div className="flex items-center space-x-1 md:hidden">
+              <GlobalSearch compact />
               <ThemeToggle />
               <button
                 type="button"
