@@ -13,6 +13,7 @@ import {
 import { findFormations } from '@/lib/orientation';
 import { CITY_OPTIONS, DOMAIN_OPTIONS, SERIES_OPTIONS, domainOption, serieLabel } from '@/lib/orientation-options';
 import { OrientationForm } from '@/components/orientation/OrientationForm';
+import { TrackOnView } from '@/components/analytics/TrackOnView';
 
 export const metadata: Metadata = {
   title: 'Trouver ma formation au Mali — Universités selon ma série et mon domaine',
@@ -82,6 +83,10 @@ export default function OrientationPage({ searchParams }: { searchParams: Search
 
         {hasQuery && (
           <>
+            <TrackOnView
+              name="orientation_search"
+              props={{ serie: serie || 'toutes', domaine: domaine || 'tous', ville: ville || 'tout', publiques: publiques.length, privees: privees.length }}
+            />
             <p className="mt-6 mb-6 text-sm text-slate-600 dark:text-slate-300" role="status">
               <span className="font-bold text-slate-900 dark:text-white">{criteria}</span> :{' '}
               <span className="font-bold text-[#13508F] dark:text-[#3B9DF8]">{publiques.length}</span> université(s) publique(s)
