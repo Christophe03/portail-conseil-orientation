@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -9,7 +9,10 @@ import {
   ExclamationTriangleIcon,
   ArrowPathIcon,
   ArrowLeftIcon,
-  TrashIcon
+  InformationCircleIcon,
+  ShieldCheckIcon,
+  ChatBubbleLeftRightIcon,
+  BookOpenIcon,
 } from '@heroicons/react/24/outline';
 import { Bot } from 'lucide-react';
 
@@ -22,16 +25,23 @@ export interface ChatMessage {
 }
 
 const INITIAL_SUGGESTIONS = [
-  'Trouver les facultés pour ma série',
-  'Universités publiques à Bamako',
-  'Comment télécharger l\'APK ?',
-  'Frais et bourses au Mali'
+  'Quelles facultés pour ma série ?',
+  'Ai-je droit à la bourse ?',
+  'Comment s\'inscrire sur Campus Mali ?',
+  'Je ne sais pas quoi choisir'
 ];
 
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
-  content: "Bonjour et bienvenue ! 👋 Je suis COS 🎓, votre Conseiller d'Orientation virtuel au Mali.\n\nPosez-moi vos questions sur votre série de Bac, les facultés publiques (USTTB, ULSHB, USSGB, USJPB) ou les universités privées.",
+  content:
+    "Bonjour et bienvenue ! 👋 Je suis **COS**, ton conseiller d'orientation virtuel au Mali.\n\n" +
+    "Je peux t'aider à :\n" +
+    "- trouver les universités et facultés accessibles avec ta série du Bac\n" +
+    "- connaître les conditions d'accès et les frais d'inscription\n" +
+    "- estimer tes points pour la bourse nationale\n" +
+    "- préparer ton inscription sur Campus Mali\n\n" +
+    "Pose ta question, ou choisis une suggestion ci-dessous.",
   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   suggestions: INITIAL_SUGGESTIONS
 };
@@ -42,6 +52,7 @@ export function ChatWidget() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [showInfo, setShowInfo] = useState(false);
 
   // Rate Limiting côté client : max 10 messages par minute
   const [sendTimestamps, setSendTimestamps] = useState<number[]>([]);
@@ -168,7 +179,7 @@ export function ChatWidget() {
   const renderInlineTokens = (text: string, keyPrefix: string) => {
     const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
     let lastIndex = 0;
-    const elements: React.ReactNode[] = [];
+    const elements: ReactNode[] = [];
     let match;
 
     while ((match = tokenRegex.exec(text)) !== null) {
@@ -309,47 +320,120 @@ export function ChatWidget() {
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             role="dialog"
-            aria-label="Fenêtre de discussion avec COS"
+            aria-labelledby="cos-title"
+            aria-describedby="cos-subtitle"
             className="fixed inset-0 z-50 sm:inset-auto sm:bottom-6 sm:right-6 w-full h-[100dvh] sm:w-[420px] sm:h-[600px] sm:max-h-[85vh] flex flex-col rounded-none sm:rounded-3xl border-none sm:border sm:border-slate-200 sm:dark:border-slate-800 bg-white dark:bg-[#0a192f] shadow-2xl overflow-hidden"
           >
             {/* Header Panel */}
-            <div className="bg-[#13508F] text-white p-4 flex items-center justify-between shadow-md shrink-0 border-b border-white/10">
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Fermer la discussion"
-                  className="rounded-xl p-1.5 hover:bg-white/10 text-white/90 hover:text-white transition sm:hidden"
-                >
-                  <ArrowLeftIcon className="h-6 w-6" />
-                </button>
-                <div className="h-10 w-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                  <Bot className="h-5 w-5 text-white" />
+            <div className="shrink-0 bg-gradient-to-br from-[#13508F] to-[#0e3a6a] text-white shadow-md">
+              <div className="flex items-center justify-between gap-2 px-3 py-3 sm:px-4">
+                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                  <button
+                    onClick={() => setIsOpen(false)}
+                    aria-label="Fermer la discussion"
+                    className="rounded-xl p-1.5 hover:bg-white/10 text-white/90 hover:text-white transition sm:hidden"
+                  >
+                    <ArrowLeftIcon className="h-6 w-6" />
+                  </button>
+
+                  {/* Avatar + pastille de statut */}
+                  <div className="relative shrink-0">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-white/15">
+                      <Bot className="h-6 w-6 text-white" aria-hidden="true" />
+                    </div>
+                    <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#13508F] bg-emerald-400" aria-hidden="true" />
+                  </div>
+
+                  <div className="min-w-0">
+                    <h2 id="cos-title" className="flex items-center gap-1.5 text-base font-extrabold leading-tight">
+                      COS
+                      <span className="rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">IA</span>
+                    </h2>
+                    <p id="cos-subtitle" className="truncate text-xs text-blue-100">
+                      Conseiller d&apos;orientation · Mali
+                    </p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-emerald-200">
+                      <span className="relative flex h-2 w-2" aria-hidden="true">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                      </span>
+                      En ligne · gratuit
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-extrabold text-sm sm:text-base leading-tight flex items-center gap-2">
-                    <span>COS • Conseiller d&apos;Orientation</span>
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
-                  </h3>
-                  <p className="text-[11px] text-slate-200 mt-0.5">Orientation Scolaire & Universitaire Mali</p>
+
+                <div className="flex shrink-0 items-center">
+                  <button
+                    onClick={() => setShowInfo((v) => !v)}
+                    aria-expanded={showInfo}
+                    aria-controls="cos-info"
+                    title="À propos de COS"
+                    className={`rounded-xl p-2 transition hover:bg-white/10 hover:text-white ${showInfo ? 'bg-white/15 text-white' : 'text-white/80'}`}
+                  >
+                    <InformationCircleIcon className="h-5 w-5" aria-hidden="true" />
+                    <span className="sr-only">À propos de COS</span>
+                  </button>
+                  <button
+                    onClick={handleReset}
+                    title="Nouvelle conversation"
+                    className="rounded-xl p-2 text-white/80 transition hover:bg-white/10 hover:text-white"
+                  >
+                    <ArrowPathIcon className="h-5 w-5" aria-hidden="true" />
+                    <span className="sr-only">Nouvelle conversation</span>
+                  </button>
+                  <button
+                    onClick={() => setIsOpen(false)}
+                    title="Fermer (Échap)"
+                    className="hidden rounded-xl p-2 text-white/80 transition hover:bg-white/10 hover:text-white sm:flex"
+                  >
+                    <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+                    <span className="sr-only">Fermer la fenêtre</span>
+                  </button>
                 </div>
               </div>
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={handleReset}
-                  title="Nouvelle conversation"
-                  aria-label="Réinitialiser la discussion"
-                  className="rounded-xl p-2 hover:bg-white/10 text-white/80 hover:text-white transition"
-                >
-                  <TrashIcon className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Fermer la fenêtre (Echap)"
-                  className="hidden sm:flex rounded-xl p-2 hover:bg-white/10 text-white/80 hover:text-white transition"
-                >
-                  <XMarkIcon className="h-5 w-5" />
-                </button>
-              </div>
+
+              {/* À propos : ce que COS sait faire, ses limites, et comment joindre un humain */}
+              {showInfo && (
+                <div id="cos-info" className="max-h-[45dvh] overflow-y-auto border-t border-white/10 bg-[#0b2f57] px-4 py-3">
+                  <p className="mb-2 flex items-start gap-2 text-xs leading-relaxed text-blue-50">
+                    <BookOpenIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#7cc5fb]" aria-hidden="true" />
+                    <span>
+                      <strong className="text-white">Ses sources :</strong> les fiches du portail (universités publiques, facultés, licences,
+                      écoles privées agréées), le barème de la bourse nationale et la procédure Campus Mali.
+                    </span>
+                  </p>
+                  <p className="mb-2 flex items-start gap-2 text-xs leading-relaxed text-blue-50">
+                    <ExclamationTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                    <span>
+                      <strong className="text-white">COS est une IA et peut se tromper.</strong> Vérifiez les dates, frais et conditions auprès de
+                      l&apos;établissement, du CENOU ou de Campus Mali avant de décider.
+                    </span>
+                  </p>
+                  <p className="mb-2 flex items-start gap-2 text-xs leading-relaxed text-blue-50">
+                    <ShieldCheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                    <span>
+                      <strong className="text-white">Confidentialité :</strong> vos messages servent seulement à générer la réponse (service
+                      d&apos;IA Gemini) ; le portail ne les enregistre pas et la conversation disparaît quand vous fermez la page. Ne partagez ni
+                      nom complet, ni numéro de téléphone, ni adresse.
+                    </span>
+                  </p>
+                  <p className="flex items-start gap-2 text-xs leading-relaxed text-blue-50">
+                    <ChatBubbleLeftRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#7cc5fb]" aria-hidden="true" />
+                    <span>
+                      <strong className="text-white">Besoin d&apos;un humain ?</strong>{' '}
+                      <Link
+                        href="/support"
+                        onClick={() => {
+                          if (window.innerWidth < 640) setIsOpen(false);
+                        }}
+                        className="font-semibold text-white underline underline-offset-2 hover:text-[#7cc5fb]"
+                      >
+                        Contactez l&apos;équipe (WhatsApp, e-mail, téléphone)
+                      </Link>
+                    </span>
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Messages Scroll Area */}
@@ -463,6 +547,16 @@ export function ChatWidget() {
                   <PaperAirplaneIcon className="h-4 w-4" />
                 </button>
               </form>
+              <p className="mt-1.5 text-center text-[10.5px] text-slate-500 dark:text-slate-400">
+                COS peut se tromper : vérifiez les informations importantes.{' '}
+                <button
+                  type="button"
+                  onClick={() => setShowInfo(true)}
+                  className="font-semibold text-[#13508F] underline-offset-2 hover:underline dark:text-[#7cc5fb]"
+                >
+                  En savoir plus
+                </button>
+              </p>
             </div>
           </motion.div>
         )}
