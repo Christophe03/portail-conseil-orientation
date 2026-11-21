@@ -5,8 +5,11 @@ import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import type { SearchEntry, SearchKind } from '@/lib/orientation-options';
+import { trackEvent } from '@/lib/track';
 
 const KIND_LABEL: Record<SearchKind, string> = {
+  page: 'Guide',
+  metier: 'Métier',
   domaine: 'Domaine',
   serie: 'Série',
   publique: 'Université publique',
@@ -16,7 +19,7 @@ const KIND_LABEL: Record<SearchKind, string> = {
 };
 
 // Ordre d'affichage à pertinence égale : ce qu'un élève cherche le plus souvent d'abord
-const KIND_WEIGHT: Record<SearchKind, number> = { domaine: 0, serie: 1, publique: 2, licence: 3, faculte: 4, privee: 5 };
+const KIND_WEIGHT: Record<SearchKind, number> = { page: 0, metier: 0, domaine: 1, serie: 2, publique: 3, licence: 4, faculte: 5, privee: 6 };
 
 const SUGGESTIONS = ['Informatique', 'Médecine', 'Droit', 'TSE', 'USTTB', 'Kati'];
 const MAX_RESULTS = 20;
@@ -110,6 +113,14 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
 
   const results = useMemo(() => (index ? search(index, query) : []), [index, query]);
   useEffect(() => setActive(0), [query]);
+
+  // Mesure : recherches sans résultat (une fois la saisie arrêtée), pour savoir quelles données manquent
+  const noResult = Boolean(index && query.trim().length >= 3 && results.length === 0);
+  useEffect(() => {
+    if (!noResult) return;
+    const timer = window.setTimeout(() => trackEvent('search_no_result', { q: query.trim().toLowerCase().slice(0, 40) }), 1200);
+    return () => window.clearTimeout(timer);
+  }, [noResult, query]);
 
   const go = (url: string) => {
     close();

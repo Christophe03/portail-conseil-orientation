@@ -5,6 +5,7 @@ import priveesData from '@/data/universites_privees.json';
 import { facultyAnchor, slugify } from '@/lib/utils';
 import { normalizeCity } from '@/lib/cities';
 import { privateSlug } from '@/lib/orientation';
+import { METIERS } from '@/lib/metiers';
 import { DOMAIN_OPTIONS, type SearchEntry } from '@/lib/orientation-options';
 
 // Static index for the header search: built once at build time, fetched by the
@@ -22,6 +23,16 @@ export function GET() {
 
   for (const d of DOMAIN_OPTIONS) {
     entries.push({ k: 'domaine', t: d.label, s: 'Toutes les formations du domaine', u: `/orientation?domaine=${d.value}` });
+  }
+
+  entries.push(
+    { k: 'page', t: 'Bourse nationale : simulateur et démarches', s: 'CENOU · MONCENOU', u: '/bourses' },
+    { k: 'page', t: 'S’inscrire sur Campus Mali', s: 'Préinscription pas à pas', u: '/inscription' },
+    { k: 'page', t: 'Test d’orientation : je ne sais pas quoi choisir', s: '5 questions', u: '/test-orientation' },
+  );
+
+  for (const m of METIERS) {
+    entries.push({ k: 'metier', t: m.nom, s: 'Métier · études qui y mènent', u: `/metiers/${m.slug}` });
   }
 
   for (const s of seriesData as unknown as Serie[]) {

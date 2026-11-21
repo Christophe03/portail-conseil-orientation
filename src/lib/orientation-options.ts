@@ -43,5 +43,5 @@ export function domainOption(value?: string) {
 }
 
 /** Entrée de l'index de recherche globale (/search-index.json). Clés courtes : index plus léger. */
-export type SearchKind = 'domaine' | 'serie' | 'publique' | 'faculte' | 'licence' | 'privee';
+export type SearchKind = 'page' | 'metier' | 'domaine' | 'serie' | 'publique' | 'faculte' | 'licence' | 'privee';
 export type SearchEntry = { k: SearchKind; t: string; s?: string; u: string };
