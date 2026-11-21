@@ -8,21 +8,22 @@ import {
   CheckCircleIcon,
   InformationCircleIcon
 } from '@heroicons/react/24/outline';
+import { APP_FACTS } from '@/lib/app-facts';
 
 const requirements = [
   {
     platform: 'Android (APK)',
     badge: 'Application Native',
     icon: DevicePhoneMobileIcon,
-    minVersion: 'Android 6.0 (Marshmallow+)',
-    ram: '1.5 Go minimum (2 Go conseillé)',
-    storage: '35 Mo disponible',
+    minVersion: `${APP_FACTS.androidMin} (Marshmallow+)`,
+    ram: APP_FACTS.ram,
+    storage: APP_FACTS.freeStorage,
     connection: 'Hors ligne partiel (synchro en ligne)',
     features: [
       'Accès instantané sans connexion',
-      'Calculateur de série du Bac intégré',
+      'Simulateur d\'éligibilité à la bourse',
       'Fiches universités complètes',
-      'Mises à jour automatiques'
+      'Assistant IA COS intégré'
     ]
   },
   {
@@ -36,7 +37,7 @@ const requirements = [
     features: [
       'Accessible sur iPhone, Android et PC',
       'Recherche en direct de filières',
-      'Fiches téléchargeables en PDF',
+      'Annuaire des établissements privés',
       'Partage de fiches par lien'
     ]
   },
@@ -50,15 +51,15 @@ const requirements = [
     connection: 'Connexion haut débit ou 4G',
     features: [
       'Interface plein écran confortable',
-      'Comparateur de séries côte à côte',
-      'Espace d\'orientation pour conseillers',
-      'Exportation et impression de listes'
+      'Fiches universités et licences détaillées',
+      'Navigation par série du Bac',
+      'Impression depuis le navigateur'
     ]
   }
 ];
 
 const recommendations = [
-  'Vérifiez d\'avoir au moins 50 Mo d\'espace libre avant d\'installer le fichier APK.',
+  `Vérifiez d'avoir au moins ${APP_FACTS.freeStorage} avant d'installer le fichier APK (${APP_FACTS.apkSize}).`,
   'Activez la mise à jour automatique ou consultez régulièrement cette page pour obtenir la dernière version.',
   'Une connexion 3G/4G stable est recommandée lors du premier lancement pour synchroniser les dernières données.',
   'L\'application est conçue pour fonctionner avec une très faible consommation de données mobiles.'

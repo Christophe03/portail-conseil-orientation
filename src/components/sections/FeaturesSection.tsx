@@ -54,7 +54,7 @@ const additionalFeatures = [
   {
     icon: DevicePhoneMobileIcon,
     title: 'Application Mobile Disponible',
-    description: 'Accédez à toutes les fonctionnalités et à l\'annuaire directement depuis votre smartphone Android & iOS.'
+    description: 'Accédez à toutes les fonctionnalités et à l\'annuaire directement depuis votre smartphone Android. Sur iPhone, utilisez ce portail web.'
   },
   {
     icon: LightBulbIcon,

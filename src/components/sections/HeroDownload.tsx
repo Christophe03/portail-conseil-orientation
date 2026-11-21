@@ -9,6 +9,7 @@ import {
   ShieldCheckIcon,
   SparklesIcon
 } from '@heroicons/react/24/outline';
+import { APP_FACTS } from '@/lib/app-facts';
 
 export function HeroDownload() {
   return (
@@ -35,7 +36,7 @@ export function HeroDownload() {
             >
               <span className="flex h-2 w-2 rounded-full bg-[#3b9df8] animate-pulse" />
               <span className="text-xs sm:text-sm font-semibold text-[#13508f] dark:text-[#3b9df8]">
-                Application Officielle • Version v1.0.2 Stable
+                Application Officielle • Version {APP_FACTS.version} Stable
               </span>
             </motion.div>
 
@@ -77,7 +78,7 @@ export function HeroDownload() {
               >
                 <ArrowDownTrayIcon className="w-5 h-5 text-white" />
                 <span>Télécharger l'APK Gratuit</span>
-                <span className="text-xs bg-white/20 px-2 py-0.5 rounded-md font-normal">~15 Mo</span>
+                <span className="text-xs bg-white/20 px-2 py-0.5 rounded-md font-normal">{APP_FACTS.apkSize}</span>
               </a>
 
               <a
@@ -139,25 +140,21 @@ export function HeroDownload() {
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       Orientation Scolaire & Universitaire Mali
                     </p>
-                    <div className="flex items-center gap-1 mt-1 text-xs font-semibold text-[#13508F] dark:text-[#3B9DF8]">
-                      <span>★★★★★</span>
-                      <span className="text-slate-400 dark:text-slate-500">(4.8/5)</span>
-                    </div>
                   </div>
                 </div>
 
                 <div className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 border-t border-b border-slate-100 dark:border-slate-800/80 py-4 mb-5">
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Taille du fichier</span>
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">15.2 Mo</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{APP_FACTS.apkSize}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Dernière mise à jour</span>
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">Septembre 2026</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{APP_FACTS.lastUpdate}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Compatibilité</span>
-                    <span className="font-semibold text-[#13508F] dark:text-[#3B9DF8]">Android 6.0+</span>
+                    <span className="font-semibold text-[#13508F] dark:text-[#3B9DF8]">{APP_FACTS.androidMin}+</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Licence</span>

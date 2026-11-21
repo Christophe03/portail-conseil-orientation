@@ -11,9 +11,10 @@ import {
   ArrowDownTrayIcon,
   CheckCircleIcon
 } from '@heroicons/react/24/outline';
+import { APP_FACTS } from '@/lib/app-facts';
 
 const requirements = [
-  { platform: 'Android (APK)', minVersion: '6.0 (API 23)', ram: '2 GB', storage: '80 MB', connection: 'Internet' },
+  { platform: 'Android (APK)', minVersion: APP_FACTS.androidMinApi, ram: APP_FACTS.ram, storage: APP_FACTS.freeStorage, connection: 'Internet au 1er lancement' },
 ];
 
 export function DownloadSection() {

@@ -36,13 +36,13 @@ const integrationTypes = [
   },
   {
     icon: ArrowDownTrayIcon,
-    title: 'Exports & Rapports PDF',
-    description: 'Téléchargez les guides et matrices pour une utilisation hors ligne ou une impression papier.',
+    title: 'Application Android hors ligne',
+    description: 'Installez l\'application gratuite pour consulter les fiches même sans connexion internet.',
     features: [
-      'Guide officiel des bacheliers en PDF',
-      'Listes des bourses disponibles',
-      'Documents d\'orientation pour les proviseurs',
-      'Synthèses des dates de concours au Mali'
+      'Fiches universités consultables hors ligne',
+      'Simulateur d\'éligibilité à la bourse',
+      'Installation gratuite et sans compte',
+      'Fichier APK léger (~15 Mo)'
     ]
   }
 ];
