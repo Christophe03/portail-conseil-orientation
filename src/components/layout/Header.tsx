@@ -17,9 +17,9 @@ import { GlobalSearch } from '@/components/search/GlobalSearch';
 const navigation = [
   { name: 'Trouver ma formation', href: '/orientation' },
   { name: 'Universités', href: '/universites' },
-  { name: 'Télécharger', href: '/download' },
+  { name: 'Bourses', href: '/bourses' },
+  { name: 'Métiers', href: '/metiers', lgOnly: true },
   { name: 'Aide', href: '/support', lgOnly: true },
-  { name: 'À propos', href: '/about', lgOnly: true },
 ];
 
 export function Header() {

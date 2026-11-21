@@ -1,5 +1,13 @@
 import Link from 'next/link';
-import { AcademicCapIcon, ArrowRightIcon, BookOpenIcon, BuildingOffice2Icon } from '@heroicons/react/24/outline';
+import {
+  AcademicCapIcon,
+  ArrowRightIcon,
+  BanknotesIcon,
+  BookOpenIcon,
+  BriefcaseIcon,
+  BuildingOffice2Icon,
+  LightBulbIcon,
+} from '@heroicons/react/24/outline';
 import privees from '@/data/universites_privees.json';
 import { DOMAIN_OPTIONS } from '@/lib/orientation-options';
 
@@ -23,6 +31,24 @@ const entries = [
     icon: BookOpenIcon,
     title: 'Séries du Bac',
     text: 'Ce que chaque série ouvre comme portes après le baccalauréat.',
+  },
+  {
+    href: '/bourses',
+    icon: BanknotesIcon,
+    title: 'Ai-je droit à la bourse ?',
+    text: 'Calculez vos points en 30 secondes et préparez votre demande MONCENOU.',
+  },
+  {
+    href: '/test-orientation',
+    icon: LightBulbIcon,
+    title: 'Je ne sais pas quoi choisir',
+    text: 'Cinq questions pour découvrir les domaines qui vous ressemblent.',
+  },
+  {
+    href: '/metiers',
+    icon: BriefcaseIcon,
+    title: 'Du métier à la formation',
+    text: 'Médecin, développeur, juriste… les études qui y mènent au Mali.',
   },
 ];
 
