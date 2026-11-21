@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import data from '@/data/universites_privees.json';
-import { formatDate, slugify } from '@/lib/utils';
+import { permanentRedirect } from 'next/navigation';
+import { legacySlugify, slugify } from '@/lib/utils';
 import { ShareButton } from '@/components/ui/ShareButton';
 import { BreadcrumbStructuredData, UniversityStructuredData } from '@/components/seo/StructuredData';
 import { 
@@ -42,28 +43,12 @@ type Privee = {
 
 const universites: Privee[] = data as unknown as Privee[];
 
-function matchUniversity(slug: string): Privee | undefined {
-  return universites.find((u) => {
-    const s = `${u.Sigle ? slugify(u.Sigle) : slugify(u.Nom)}-${slugify(u.ID || u.Nom)}`;
-    return s === slug;
-  });
+function privateSlugWith(u: Privee, slug: (text: string) => string) {
+  return `${u.Sigle ? slug(u.Sigle) : slug(u.Nom)}-${slug(u.ID || u.Nom)}`;
 }
 
-function getDynamicLastModified(university: Privee) {
-  const signature = JSON.stringify({
-    nom: university.Nom,
-    sigle: university.Sigle || '',
-    localisation: university.Localisation || '',
-    contact: university.Contact || '',
-    mail: university.Mail || '',
-    site: university.Site || '',
-    adresse: university.Adresse || '',
-    facebook: university.Facebook || '',
-  });
-  const hash = Array.from(signature).reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const date = new Date('2024-01-01T00:00:00.000Z');
-  date.setDate(date.getDate() + (hash % 365));
-  return date;
+function matchUniversity(slug: string): Privee | undefined {
+  return universites.find((u) => privateSlugWith(u, slugify) === slug);
 }
 
 export async function generateStaticParams() {
@@ -99,6 +84,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function PriveeDetailPage({ params }: { params: { slug: string } }) {
   const u = matchUniversity(params.slug);
   if (!u) {
+    // Ancienne URL sans les lettres accentuées : rediriger vers l'adresse actuelle
+    const legacy = universites.find((other) => privateSlugWith(other, legacySlugify) === params.slug);
+    if (legacy) permanentRedirect(`/universites/privees/${privateSlugWith(legacy, slugify)}`);
+  }
+  if (!u) {
     return (
       <div className="min-h-screen bg-slate-50/70 dark:bg-[#0a192f] pt-28 pb-16 sm:pt-36">
         <div className="container-custom max-w-3xl text-center">
@@ -115,7 +105,6 @@ export default function PriveeDetailPage({ params }: { params: { slug: string } 
   const logoSrc = u.Logo && u.Logo.trim() !== '' ? u.Logo : '/logo_appbar.png';
   const initials = u.Sigle ? u.Sigle.substring(0, 3).toUpperCase() : u.Nom.substring(0, 2).toUpperCase();
 
-  const lastModifiedDate = getDynamicLastModified(u);
   const directAnswer = `${u.Nom}${u.Sigle ? ` (${u.Sigle})` : ''} est un établissement d'enseignement supérieur privé reconnu et agréé par le Ministère de l'Enseignement Supérieur du Mali, situé à ${u.Localisation || 'au Mali'}. Retrouvez l'ensemble de ses coordonnées certifiées, informations administratives et modalités de contact direct ci-dessous.`;
 
   const sameLocation = universites.filter(
@@ -315,9 +304,6 @@ export default function PriveeDetailPage({ params }: { params: { slug: string } 
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                     {directAnswer}
-                  </p>
-                  <p className="text-[11px] text-slate-400 mt-2">
-                    Dernière vérification des informations : {formatDate(lastModifiedDate)}
                   </p>
                 </div>
               </div>

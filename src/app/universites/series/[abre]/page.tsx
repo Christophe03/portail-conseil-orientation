@@ -2,7 +2,7 @@ import series from '@/data/series.json';
 import seriesMali from '@/data/series_mali.json';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { formatDate, slugify } from '@/lib/utils';
+import { slugify } from '@/lib/utils';
 import { BackLink } from '@/components/ui/BackLink';
 import { ShareButton } from '@/components/ui/ShareButton';
 import { BreadcrumbStructuredData, ProgramStructuredData } from '@/components/seo/StructuredData';
@@ -55,14 +55,6 @@ function findMatchingMaliSerie(abre: string): SerieMali | undefined {
   });
 }
 
-function getDynamicLastModified(serie: Serie) {
-  const signature = JSON.stringify({ abre: serie.abre, nom: serie.nom, description: serie.description || '', avantage: serie.avantage || '' });
-  const hash = Array.from(signature).reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const date = new Date('2024-01-01T00:00:00.000Z');
-  date.setDate(date.getDate() + (hash % 365));
-  return date;
-}
-
 export async function generateStaticParams() {
   return data.map((s) => ({ abre: slugify(s.abre) }));
 }
@@ -101,7 +93,6 @@ export default function SerieDetailPage({ params }: { params: { abre: string } }
     );
   }
 
-  const lastModifiedDate = getDynamicLastModified(s);
   const directAnswer = `Pour la série ${s.abre} (${s.nom}) au Mali, plusieurs universités publiques d'État et établissements privés proposent des filières adaptées. Consultez ci-dessous les caractéristiques essentielles, les atouts de cette formation et les orientations post-bac recommandées.`;
 
   // Find corresponding public universities
@@ -225,9 +216,6 @@ export default function SerieDetailPage({ params }: { params: { abre: string } }
               <div>
                 <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                   {directAnswer}
-                </p>
-                <p className="text-[11px] text-slate-400 mt-2">
-                  Dernière mise à jour : {formatDate(lastModifiedDate)}
                 </p>
               </div>
             </div>
