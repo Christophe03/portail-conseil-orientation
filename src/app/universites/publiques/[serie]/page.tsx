@@ -14,6 +14,7 @@ import {
   BookOpenIcon,
   ArrowLeftIcon
 } from '@heroicons/react/24/outline';
+import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
 
 type Fac = {
   li?: boolean;
@@ -43,15 +44,15 @@ export function generateMetadata({ params }: { params: { serie: string } }): Met
     return { title: 'Série introuvable', robots: { index: false, follow: false } };
   }
 
-  const title = `${serie.nom} — Universités publiques & Facultés | Mali`;
-  const description = `Découvrez la liste complète des universités publiques et facultés maliennes ouvertes aux bacheliers de la série ${serie.nom}.`;
+  const title = `Universités publiques pour le bac ${serie.nom}`;
+  const description = `Universités publiques du Mali ouvertes aux bacheliers ${serie.nom} : facultés, licences, conditions d'accès et frais d'inscription.`;
   const path = `/universites/publiques/${params.serie}`;
 
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, type: 'website' },
+    openGraph: { title, description, url: path, type: 'website', images: [DEFAULT_OG_IMAGE] },
     twitter: { card: 'summary_large_image', title, description },
   };
 }

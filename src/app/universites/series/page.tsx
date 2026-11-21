@@ -20,6 +20,7 @@ import {
   ArrowRightIcon,
   AcademicCapIcon
 } from '@heroicons/react/24/outline';
+import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
 
 type Serie = {
   abre: string;
@@ -32,8 +33,8 @@ type Serie = {
 const data = series as unknown as Serie[];
 
 export const metadata: Metadata = {
-  title: 'Séries du Baccalauréat au Mali — Guides & Débouchés',
-  description: 'Découvrez toutes les séries officielles du baccalauréat au Mali (TSE, TSExp, TSS, TLL, STI, TSEco, etc.), leurs matières clés, leurs coefficients et les débouchés universitaires associés.',
+  title: 'Séries du Bac au Mali et débouchés',
+  description: 'Toutes les séries du Bac malien (TSE, TSEXP, TSS, TLL, TSECO, TAL, séries techniques) : matières, points forts et universités accessibles.',
   keywords: [
     'séries du bac Mali',
     'baccalauréat malien',
@@ -50,13 +51,13 @@ export const metadata: Metadata = {
     description: 'Liste des séries du baccalauréat et formations supérieures associées au Mali.',
     url: '/universites/series',
     type: 'website',
-    images: [{ url: '/app_icon.png', width: 512, height: 512, alt: 'Séries du Baccalauréat Mali' }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Séries du Baccalauréat au Mali',
     description: 'Liste des séries du baccalauréat et formations supérieures associées au Mali.',
-    images: ['/app_icon.png'],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

@@ -16,9 +16,9 @@ import { OrientationForm } from '@/components/orientation/OrientationForm';
 import { TrackOnView } from '@/components/analytics/TrackOnView';
 
 export const metadata: Metadata = {
-  title: 'Trouver ma formation au Mali — Universités selon ma série et mon domaine',
+  title: 'Trouver ma formation après le Bac',
   description:
-    "Choisissez votre série du Bac et le domaine qui vous intéresse : voyez immédiatement les universités publiques (conditions d'accès, frais d'inscription, licences) et les écoles privées qui correspondent.",
+    'Indiquez votre série et le domaine qui vous attire : universités publiques et écoles privées du Mali, conditions d\'accès et frais d\'inscription.',
   alternates: { canonical: '/orientation' },
 };
 

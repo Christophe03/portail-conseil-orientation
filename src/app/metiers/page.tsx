@@ -5,9 +5,9 @@ import { METIERS, findMetierFormations } from '@/lib/metiers';
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
-  title: 'Métiers et études au Mali — Quelle formation pour quel métier ?',
+  title: 'Quel métier, quelles études au Mali ?',
   description:
-    'Médecin, développeur, comptable, juriste, enseignant, agronome… Pour chaque métier, les licences publiques qui y mènent au Mali, les séries du Bac acceptées, les conditions d’accès et les frais.',
+    'Médecin, développeur, comptable, juriste, agronome… Pour chaque métier, les licences publiques du Mali qui y mènent, les séries et les frais.',
   alternates: { canonical: '/metiers' },
 };
 

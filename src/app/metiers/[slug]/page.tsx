@@ -15,8 +15,8 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const metier = getMetier(params.slug);
   if (!metier) return { title: 'Métier introuvable', robots: { index: false } };
-  const title = `Devenir ${metier.nom.toLowerCase()} au Mali — Études, séries et universités`;
-  const description = `${metier.intro} Les licences publiques qui y mènent au Mali, les séries du Bac acceptées, les conditions d’accès et les frais d’inscription.`;
+  const title = `Devenir ${metier.nom.toLowerCase()} : études au Mali`;
+  const description = `Les études pour devenir ${metier.nom.toLowerCase()} au Mali : licences publiques, séries du Bac acceptées, conditions d’accès et frais.`;
   return { title, description, alternates: { canonical: `/metiers/${metier.slug}` }, openGraph: { title, description, url: `/metiers/${metier.slug}` } };
 }
 

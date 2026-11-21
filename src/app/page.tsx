@@ -6,36 +6,27 @@ import { QuickAccessSection } from '@/components/sections/QuickAccessSection';
 import { StructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
-  title: 'Conseil d\'Orientation Mali - IA pour Orientation Scolaire',
-  description: 'Application mobile d\'orientation scolaire au Mali avec IA avancée. Conseils personnalisés et accompagnement pour votre réussite académique en Afrique.',
+  // Titre complet : le gabarit « | Conseil d'Orientation Mali » du layout est déjà inclus ici
+  title: { absolute: "Où étudier après le Bac au Mali ? | Conseil d'Orientation Mali" },
+  description:
+    "Trouvez où étudier après le Bac au Mali : universités publiques et privées, conditions d'accès, frais, bourse CENOU et conseiller IA gratuit.",
   keywords: [
-    'orientation scolaire Mali', 'conseil orientation Afrique', 
-    'IA orientation scolaire', 'application mobile éducation', 'orientation universitaire Mali',
-    'conseil carrière étudiant', 'orientation professionnelle Mali',
-    'études supérieures Mali', 'orientation scolaire gratuite',
-    'conseil orientation IA', 'application éducation Mali', 'orientation scolaire personnalisée'
+    'orientation après le bac Mali', 'universités Mali', 'université publique Mali', 'école privée Bamako',
+    'bourse CENOU', 'Campus Mali inscription', 'série TSE débouchés', 'conseil orientation Mali',
   ],
   openGraph: {
-    title: 'Conseil d\'Orientation Mali - IA pour Orientation Scolaire',
-    description: 'Application mobile d\'orientation scolaire au Mali avec IA avancée. Conseils personnalisés et accompagnement pour votre réussite académique en Afrique.',
+    title: 'Où étudier après le Bac au Mali ?',
+    description:
+      "Universités publiques et privées, conditions d'accès, frais, bourse CENOU et conseiller IA : le portail gratuit d'orientation post-bac au Mali.",
     url: '/',
-    siteName: 'Conseil d\'Orientation Mali',
-    images: [
-      {
-        url: '/app_icon.png',
-        width: 512,
-        height: 512,
-        alt: 'Conseil d\'Orientation Mali - Application d\'orientation scolaire',
-      },
-    ],
+    siteName: "Conseil d'Orientation Mali",
     locale: 'fr_FR',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Conseil d\'Orientation Mali - IA pour Orientation Scolaire & Bourses d\'Études',
-    description: 'Application mobile d\'orientation scolaire au Mali avec IA avancée, pour découvrir les universités, séries et parcours post-bac au Mali.',
-    images: ['/app_icon.png'],
+    title: 'Où étudier après le Bac au Mali ?',
+    description: "Universités, conditions d'accès, frais, bourse CENOU et conseiller IA : le portail gratuit d'orientation post-bac au Mali.",
   },
   alternates: {
     canonical: '/',
@@ -45,7 +36,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <StructuredData type="softwareApplication" />
+      <StructuredData type="mobileApplication" />
       <HeroSection />
       <QuickAccessSection />
       <AppShowcase />

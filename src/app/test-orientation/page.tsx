@@ -3,9 +3,9 @@ import { OrientationQuiz } from '@/components/quiz/OrientationQuiz';
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
-  title: 'Je ne sais pas quoi choisir — Test d’orientation gratuit (Mali)',
+  title: 'Test d\'orientation gratuit',
   description:
-    'Cinq questions sur tes matières préférées, le métier qui t’attire et le temps d’études que tu envisages : découvre les domaines qui te correspondent et où les étudier au Mali.',
+    'Tu ne sais pas quoi choisir après le Bac ? Cinq questions pour découvrir les domaines qui te ressemblent et où les étudier au Mali.',
   alternates: { canonical: '/test-orientation' },
 };
 

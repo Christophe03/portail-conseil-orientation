@@ -65,8 +65,8 @@ export function generateMetadata({ params }: { params: { abre: string } }): Meta
     return { title: 'Série introuvable', robots: { index: false, follow: false } };
   }
 
-  const title = `Série ${serie.abre} (${serie.nom}) — Débouchés & Universités | Mali`;
-  const description = `Découvrez la série ${serie.abre} (${serie.nom}) au Mali : matières dominantes, compétences acquises, atouts et débouchés universitaires après le baccalauréat.`;
+  const title = `Bac ${serie.abre} : universités et débouchés`;
+  const description = `Série ${serie.abre} (${serie.nom}) au Mali : points forts, universités publiques accessibles et débouchés après le baccalauréat.`;
   const path = `/universites/series/${params.abre}`;
 
   return {

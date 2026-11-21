@@ -4,9 +4,9 @@ import { ArrowTopRightOnSquareIcon, CalendarDaysIcon, LightBulbIcon } from '@her
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
-  title: 'S’inscrire après le Bac au Mali — Guide Campus Mali pas à pas',
+  title: 'Inscription Campus Mali pas à pas',
   description:
-    'Créer son compte Campus Mali, activer l’adresse @campusmali.ml, faire ses trois choix de formation et suivre son dossier jusqu’à l’inscription physique : le guide complet pour les nouveaux bacheliers.',
+    'Créer son compte Campus Mali, activer l\'adresse @campusmali.ml et faire ses trois choix de formation : le guide complet des nouveaux bacheliers.',
   alternates: { canonical: '/inscription' },
 };
 

@@ -60,8 +60,10 @@ export function generateMetadata({ params }: { params: { serie: string; universi
     return { title: 'Université introuvable', robots: { index: false, follow: false } };
   }
 
-  const title = `${univ.nom} (${serie.nom}) — Facultés, Licences & Débouchés | Mali`;
-  const description = `${univ.nom}, université publique accessible pour la série ${serie.nom} au Mali. Conditions d'admission, frais d'inscription, licences et opportunités de carrière.`;
+  // Les noms d'université sont longs : l'information clé (facultés, frais) d'abord dans la description
+  const title = `${univ.nom} : facultés et frais`;
+  const facCount = univ.fac?.length || 0;
+  const description = `${facCount} faculté${facCount > 1 ? 's' : ''} et instituts accessibles avec le bac ${serie.nom} : conditions d'accès, frais d'inscription, licences et débouchés.`;
   const path = `/universites/publiques/${params.serie}/${params.universite}`;
 
   return {

@@ -4,6 +4,7 @@ import series from '@/data/series_mali.json';
 import { slugify } from '@/lib/utils';
 import { AcademicCapIcon, BuildingLibraryIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
+import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
 
 type Serie = {
   nom: string;
@@ -13,8 +14,8 @@ type Serie = {
 const data = series as unknown as Serie[];
 
 export const metadata: Metadata = {
-  title: 'Universités publiques au Mali — Facultés & Licences par Série',
-  description: 'Choisissez votre série du baccalauréat pour découvrir les universités publiques, facultés et licences d\'État disponibles au Mali (USTTB, ULSHB, USSGB, USJPB).',
+  title: 'Universités publiques du Mali par série',
+  description: 'Choisissez votre série du Bac et voyez les universités publiques du Mali qui vous acceptent : facultés, licences, conditions d\'accès et frais.',
   keywords: [
     'universités publiques Mali',
     'facultés publiques Bamako',
@@ -30,13 +31,13 @@ export const metadata: Metadata = {
     description: 'Explorez les universités publiques et leurs formations selon votre série du baccalauréat.',
     url: '/universites/publiques',
     type: 'website',
-    images: [{ url: '/app_icon.png', width: 512, height: 512, alt: 'Universités publiques au Mali' }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Universités publiques au Mali',
     description: 'Explorez les universités publiques et leurs formations selon votre série du baccalauréat.',
-    images: ['/app_icon.png'],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

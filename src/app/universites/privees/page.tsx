@@ -4,6 +4,7 @@ import data from '@/data/universites_privees.json';
 import { PriveesList } from '@/components/sections/PriveesList';
 import { BuildingOfficeIcon } from '@heroicons/react/24/outline';
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
+import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
 
 type Privee = {
   ID: string;
@@ -26,8 +27,8 @@ type Privee = {
 const universites: Privee[] = data as unknown as Privee[];
 
 export const metadata: Metadata = {
-  title: 'Universités privées au Mali — Répertoire & Contacts Officiels',
-  description: 'Consultez la liste des universités privées et instituts agréés au Mali avec leurs coordonnées certifiées, contacts, filières et adresses à Bamako et dans les régions.',
+  title: 'Universités et écoles privées du Mali',
+  description: '192 universités et écoles privées agréées au Mali : adresse, téléphone, WhatsApp et site web, à Bamako, Kati, Ségou, Sikasso, Kayes et ailleurs.',
   keywords: [
     'universités privées Mali',
     'instituts privés Bamako',
@@ -41,13 +42,13 @@ export const metadata: Metadata = {
     description: 'Liste des universités privées agréées au Mali avec des fiches détaillées pour trouver leurs coordonnées.',
     url: '/universites/privees',
     type: 'website',
-    images: [{ url: '/app_icon.png', width: 512, height: 512, alt: 'Universités privées au Mali' }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Universités privées au Mali',
     description: 'Liste des universités privées agréées au Mali avec fiches détaillées.',
-    images: ['/app_icon.png'],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

@@ -5,10 +5,11 @@ import { InstallationGuide } from '@/components/sections/InstallationGuide';
 import { SystemRequirements } from '@/components/sections/SystemRequirements';
 
 import { BreadcrumbStructuredData, StructuredData } from '@/components/seo/StructuredData';
+import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
 
 export const metadata: Metadata = {
-  title: 'Télécharger - Conseil d\'Orientation Mali | App Mobile Gratuite',
-  description: 'Téléchargez gratuitement l\'application Conseil d\'Orientation Mali sur Android (APK).',
+  title: 'Application Android gratuite (APK)',
+  description: 'Téléchargez gratuitement l\'application Conseil d\'Orientation Mali sur Android : universités, séries du Bac et simulateur de bourse, même hors ligne.',
   keywords: [
     'télécharger conseil orientation Mali', 'app mobile orientation scolaire', 'application gratuite éducation Mali',
     'télécharger app Android APK', 'conseil orientation mobile Mali', 'application orientation scolaire gratuite',
@@ -20,14 +21,7 @@ export const metadata: Metadata = {
     description: 'Téléchargez gratuitement l\'application Conseil d\'Orientation Mali sur Android (APK).',
     url: '/download',
     siteName: 'Conseil d\'Orientation Mali',
-    images: [
-      {
-        url: '/app_icon.png',
-        width: 512,
-        height: 512,
-        alt: 'Télécharger Conseil d\'Orientation Mali',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
     locale: 'fr_FR',
     type: 'website',
   },
@@ -35,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Télécharger - Conseil d\'Orientation Mali | App Mobile Gratuite',
     description: 'Téléchargez gratuitement l\'application Conseil d\'Orientation Mali sur Android (APK).',
-    images: ['/app_icon.png'],
+    images: [DEFAULT_OG_IMAGE],
   },
   alternates: {
     canonical: '/download',

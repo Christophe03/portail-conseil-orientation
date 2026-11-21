@@ -65,11 +65,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     return { title: 'Université introuvable', robots: { index: false, follow: false } };
   }
 
-  const name = university.Nom;
-  const acronym = university.Sigle ? ` (${university.Sigle})` : '';
-  const location = university.Localisation || 'au Mali';
-  const title = `${name}${acronym} — Adresse & contacts | Mali`;
-  const description = `${name}${acronym}, établissement supérieur privé agréé à ${location}, Mali. Téléphone, email, arrêté ministériel et modalités d'inscription.`;
+  const name = university.Nom.trim();
+  // Le nom contient souvent déjà le sigle (« Bamako Business School BBS ») : ne pas le répéter
+  const sigle = university.Sigle?.trim();
+  const acronym = sigle && !name.toUpperCase().includes(sigle.toUpperCase()) ? ` (${sigle})` : '';
+  const location = university.Localisation?.trim() || 'Mali';
+  const title = `${name}${acronym} : contact et adresse`;
+  const description = `École privée agréée à ${location} : téléphone, WhatsApp, e-mail, adresse et démarches d'inscription.`;
   const path = `/universites/privees/${params.slug}`;
 
   return {

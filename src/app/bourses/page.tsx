@@ -7,9 +7,9 @@ import { BaremeBourse } from '@/components/bourse/BaremeBourse';
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
-  title: 'Bourse nationale au Mali — Critères, simulateur et démarches CENOU',
+  title: 'Bourse CENOU : barème et simulateur',
   description:
-    "Calculez vos points pour la bourse nationale (moyenne au Bac, scolarité, série, situation), découvrez le barème d'attribution, les pièces à fournir et les étapes de demande sur l'application MONCENOU.",
+    'Calculez vos points pour la bourse nationale du Mali (moyenne, scolarité, série, situation) et préparez votre demande MONCENOU : pièces et étapes.',
   alternates: { canonical: '/bourses' },
 };
 

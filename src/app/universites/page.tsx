@@ -10,13 +10,14 @@ import {
 import privees from '@/data/universites_privees.json';
 import seriesPub from '@/data/series_mali.json';
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
+import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
 
 type Privee = { Nom: string };
 type SeriePub = { universite: { nom: string }[] };
 
 export const metadata: Metadata = {
-  title: 'Universités & Formations au Mali — Répertoire Officiel',
-  description: 'Explorez l\'annuaire des universités au Mali : universités publiques d\'État et universités privées agréées. Détails complets sur les facultés, licences, séries admises et débouchés.',
+  title: 'Universités et grandes écoles du Mali',
+  description: 'Annuaire des universités publiques et des écoles privées agréées du Mali : facultés, licences, séries admises, frais d\'inscription et contacts.',
   keywords: [
     'universités Mali',
     'universités Bamako',
@@ -32,13 +33,13 @@ export const metadata: Metadata = {
     description: 'Explorez les universités privées et publiques au Mali, avec leurs formations et débouchés.',
     url: '/universites',
     type: 'website',
-    images: [{ url: '/app_icon.png', width: 512, height: 512, alt: 'Universités au Mali' }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Universités au Mali — Répertoire Officiel',
     description: 'Explorez les universités privées et publiques au Mali, avec leurs formations et débouchés.',
-    images: ['/app_icon.png'],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

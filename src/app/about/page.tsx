@@ -4,12 +4,13 @@ import { MissionSection } from '@/components/sections/MissionSection';
 import { StorySection } from '@/components/sections/StorySection';
 import { ValuesSection } from '@/components/sections/ValuesSection';
 import { AppShowcase } from '@/components/sections/AppShowcase';
-import { BreadcrumbStructuredData, StructuredData } from '@/components/seo/StructuredData';
+import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
+import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
 
 export const metadata: Metadata = {
-  title: "À Propos - Conseil d'Orientation Mali | Notre Histoire & Mission",
+  title: 'À propos : notre mission',
   description:
-    "Découvrez l'histoire de Conseil d'Orientation Mali : première version mobile en 2023 et deuxième version en 2025 avec le site web. Notre mission : aider les étudiants du Mali à s'orienter vers les universités publiques et privées, par séries du BAC, et après le BAC.",
+    'Conseil d\'Orientation Mali aide chaque élève et étudiant malien à choisir sa formation : universités, séries du Bac, bourses et métiers, gratuitement.',
   keywords: [
     "à propos conseil orientation Mali",
     "histoire application Mali",
@@ -26,14 +27,7 @@ export const metadata: Metadata = {
       "Conseil d'Orientation Mali : v1 mobile (2023) puis v2 avec site web (2025). Orientation vers universités publiques/privées, séries du BAC et post-BAC.",
     url: '/about',
     siteName: "Conseil d'Orientation Mali",
-    images: [
-      {
-        url: '/logo_full.png',
-        width: 1200,
-        height: 630,
-        alt: "Conseil d'Orientation Mali - À propos",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
     locale: 'fr_FR',
     type: 'website',
   },
@@ -42,7 +36,7 @@ export const metadata: Metadata = {
     title: "À Propos - Conseil d'Orientation Mali | Notre Histoire & Mission",
     description:
       "v1 (2023) mobile, v2 (2025) avec site web. Orientation : universités, séries du BAC, post-BAC.",
-    images: ['/logo_full.png'],
+    images: [DEFAULT_OG_IMAGE],
   },
   alternates: {
     canonical: '/about',
@@ -58,7 +52,6 @@ export default function AboutPage() {
           { name: 'À Propos', item: '/about' },
         ]}
       />
-      <StructuredData type="organization" />
       <HeroAbout />
       <MissionSection />
       <StorySection />

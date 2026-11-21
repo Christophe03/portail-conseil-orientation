@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { Inter, Poppins } from 'next/font/google';
 import '@/styles/globals.css';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
@@ -31,16 +32,15 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Conseil d\'Orientation Mali - IA pour Orientation Scolaire',
-    template: '%s | Conseil d\'Orientation Mali'
+    default: "Où étudier après le Bac au Mali ? | Conseil d'Orientation Mali",
+    template: "%s | Conseil d'Orientation Mali"
   },
-  description: 'Application mobile d\'orientation scolaire au Mali avec IA avancée. Conseils personnalisés et accompagnement pour votre réussite académique en Afrique.',
+  description:
+    "Trouvez où étudier après le Bac au Mali : universités publiques et privées, conditions d'accès, frais, bourse CENOU et conseiller IA gratuit.",
+  applicationName: "Conseil d'Orientation Mali",
   keywords: [
-    'orientation scolaire Mali', 'conseil orientation Afrique', 
-    'IA orientation scolaire', 'application mobile éducation', 'orientation universitaire Mali',
-    'conseil carrière étudiant', 'orientation professionnelle Mali',
-    'études supérieures Mali', 'orientation scolaire gratuite',
-    'conseil orientation IA', 'application éducation Mali', 'orientation scolaire personnalisée'
+    'orientation après le bac Mali', 'universités Mali', 'université publique Mali', 'école privée Bamako',
+    'bourse CENOU', 'Campus Mali', 'orientation scolaire Mali', 'conseil orientation Mali',
   ],
   authors: [{ name: 'Conseil d\'Orientation Mali Team' }],
   creator: 'Conseil d\'Orientation Mali',
@@ -51,42 +51,22 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.conseil-orientation-mali.com'),
-  alternates: {
-    canonical: '/',
-    languages: {
-      'fr-FR': '/',
-      'fr': '/',
-    },
-  },
+  // Pas de canonical ici : chaque page déclare le sien (un canonical « / » hérité ferait passer
+  // toutes les pages pour des copies de l'accueil).
+  // L'image de partage (1200×630) est générée par app/opengraph-image.tsx.
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
     url: '/',
-    title: 'Conseil d\'Orientation Mali - IA pour Orientation Scolaire',
-    description: 'Application mobile d\'orientation scolaire au Mali avec IA avancée. Conseils personnalisés et accompagnement pour votre réussite académique en Afrique.',
-    siteName: 'Conseil d\'Orientation Mali',
-    images: [
-      {
-        url: '/app_icon.png',
-        width: 512,
-        height: 512,
-        alt: 'Conseil d\'Orientation App Icon',
-      },
-      {
-        url: '/logo_full.png',
-        width: 1200,
-        height: 630,
-        alt: 'Conseil d\'Orientation Logo',
-      },
-    ],
+    title: 'Où étudier après le Bac au Mali ?',
+    description:
+      "Universités publiques et privées, conditions d'accès, frais, bourse CENOU et conseiller IA : le portail gratuit d'orientation post-bac au Mali.",
+    siteName: "Conseil d'Orientation Mali",
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Conseil d\'Orientation Mali - IA pour Orientation Scolaire',
-    description: 'Application mobile d\'orientation scolaire au Mali avec IA avancée. Conseils personnalisés et accompagnement pour votre réussite académique en Afrique.',
-    images: ['/app_icon.png'],
-    creator: '@conseilorient',
-    site: '@conseilorient',
+    title: 'Où étudier après le Bac au Mali ?',
+    description: "Universités, conditions d'accès, frais, bourse CENOU et conseiller IA : le portail gratuit d'orientation post-bac au Mali.",
   },
   robots: {
     index: true,
@@ -114,20 +94,15 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <html lang="fr" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.ico" />
+        {/* Icônes et manifeste : déclarés dans `metadata` (les anciens liens vers apple-touch-icon.png,
+            favicon-16/32 et browserconfig.xml pointaient vers des fichiers inexistants). */}
         <link rel="llms-txt" href="/llms.txt" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#0ea5e9" />
-        <meta name="msapplication-TileColor" content="#0ea5e9" />
-        <meta name="msapplication-config" content="/browserconfig.xml" />
+        <meta name="theme-color" content="#13508F" />
         
         {/* SEO Meta Tags */}
         <meta name="geo.region" content="ML" />
@@ -145,7 +120,6 @@ export default function RootLayout({
         {/* Structured Data */}
         <StructuredData type="organization" />
         <StructuredData type="website" />
-        <StructuredData type="mobileApplication" />
         
         {/* Performance Optimizations */}
         {/* <CriticalResourcePreloader /> */}

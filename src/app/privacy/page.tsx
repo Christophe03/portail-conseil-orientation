@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import { PrivacyPageContent } from './PrivacyPageContent';
 import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
+import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
 
 export const metadata: Metadata = {
-  title: 'Politique de Confidentialité & Protection des Données',
-  description: 'Découvrez les engagements de Conseil d\'Orientation Mali concernant la protection de vos données personnelles, le respect de la vie privée et la sécurité sur notre site et application mobile.',
+  title: 'Politique de confidentialité',
+  description: 'Comment Conseil d\'Orientation Mali protège vos données : cookies, mesure d\'audience, conseiller IA et vos droits sur vos informations personnelles.',
   keywords: [
     'confidentialité conseil orientation Mali',
     'protection des données personnelles Mali',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     canonical: '/privacy',
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'Politique de Confidentialité — Conseil d\'Orientation Mali',
     description: 'Engagements de transparence et de protection des données pour les utilisateurs de Conseil d\'Orientation Mali.',
     url: '/privacy',
