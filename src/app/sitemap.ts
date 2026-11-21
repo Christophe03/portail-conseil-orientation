@@ -3,6 +3,7 @@ import privateUniversities from '@/data/universites_privees.json';
 import publicSeries from '@/data/series_mali.json';
 import bacSeries from '@/data/series.json';
 import { slugify } from '@/lib/utils';
+import { METIERS } from '@/lib/metiers';
 
 type PrivateUniversity = {
   ID?: string;
@@ -61,7 +62,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     staticEntry('/universites/privees', 0.9),
     staticEntry('/universites/publiques', 0.9),
     staticEntry('/universites/series', 0.9),
+    // Pages de réponse directe aux besoins des élèves (ajoutées avec la refonte UX)
+    staticEntry('/orientation', 0.95),
+    staticEntry('/bourses', 0.9),
+    staticEntry('/inscription', 0.9),
+    staticEntry('/test-orientation', 0.8),
+    staticEntry('/metiers', 0.85),
   ];
+
+  const metierRoutes = METIERS.map((m) => staticEntry(`/metiers/${m.slug}`, 0.75, 'monthly'));
 
   const privateRoutes = (privateUniversities as PrivateUniversity[])
     .filter((university) => university.Nom)
@@ -92,5 +101,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publicSerieRoutes,
     ...publicUniversityRoutes,
     ...bacSerieRoutes,
+    ...metierRoutes,
   ];
 }
