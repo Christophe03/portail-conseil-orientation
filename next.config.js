@@ -117,6 +117,12 @@ const nextConfig = {
         destination: '/support',
         permanent: true,
       },
+      // Typo fixed in the data ("Plolytechnique" → "Polytechnique"): keep old URLs alive.
+      {
+        source: '/universites/publiques/:serie/institut-plolytechnique-rural-de-formation-et-de-recherche-appliqu',
+        destination: '/universites/publiques/:serie/institut-polytechnique-rural-de-formation-et-de-recherche-appliqu',
+        permanent: true,
+      },
     ];
   },
 

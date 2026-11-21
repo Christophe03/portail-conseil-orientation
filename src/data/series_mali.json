@@ -7,7 +7,7 @@
         "fac": [
           {
             "li": true,
-            "nom": "Facultés des Sciences et Techniques",
+            "nom": "Faculté des Sciences et Techniques",
             "abre": "FST",
             "condition": "Sans concours pour les néo-bacheliers de moins de 26 ans; sur concours/selection de dossier pour les diplômes des IFM.",
             "frais": "Frais d’inscription cinq mille (5 000) Fcfa; Frais de remise de carte d'étudiant: mille (1 000) Fcfa",
@@ -102,13 +102,13 @@
           },
           {
             "li": true,
-            "nom": "Facculté de médecine et d’odonto-stomatologie",
+            "nom": "Faculté de médecine et d’odonto-stomatologie",
             "abre": "FMOS",
             "condition": "Accès: sans concours pour néo bacheliers avec au moins mention assez-bien",
             "frais": "Frais d’inscription cinq mille (5 000) Fcfa; Frais de remise de carte d'étudiant: mille (1 000) Fcfa",
             "licence": [
               {
-                "nom": "DipLôme d’ÉtAt de docteur en médecine / DipLôme d’ÉtAt de docteur en odonto-stomatologie",
+                "nom": "Diplôme d’État de docteur en médecine / Diplôme d’État de docteur en odonto-stomatologie",
                 "debouche": [
                   "Médecin généraliste",
                   "Médecin spécialiste",
@@ -132,7 +132,7 @@
             "frais": "Frais d’inscription cinq mille (5 000) Fcfa; Frais de remise de carte d'étudiant: mille (1 000) Fcfa",
             "licence": [
               {
-                "nom": "DipLôme d’ÉtAt de docteur en Pharmacie",
+                "nom": "Diplôme d’État de docteur en Pharmacie",
                 "debouche": [
                   "Pharmacien",
                   "Consultant",
@@ -162,7 +162,7 @@
                 ]
               },
               {
-                "nom": "Licence professionneLLe Génie électrique",
+                "nom": "Licence professionnelle Génie électrique",
                 "debouche": [
                   "Responsable de maintenance, tout secteur d’activité (entreprise, milieu hospitalier, collectivités locales...)",
                   "Technicien de bureau d’études",
@@ -187,7 +187,7 @@
           },
           {
             "li": true,
-            "nom": "Institut Plolytechnique Rural de Formation et de Recherche Appliquée",
+            "nom": "Institut Polytechnique Rural de Formation et de Recherche Appliquée",
             "abre": "IPR/IFRA",
             "condition": "Pour les néo_bacheliers de moins de 26 ans: Sélection de dossier.",
             "frais": "Pour les néo-bacheliers Maliens REG et CL: Frais de candidature: montant de base 2 000 Fcfa; Frais d'inscription de base 5 000 Fcfa; Frais de remise de la carte d'étudiant: mille (1 000) Fcfa.",
@@ -2905,7 +2905,7 @@
       },
       {
         "li": true,
-        "nom": "Institut Plolytechnique Rural de Formation et de Recherche Appliquée",
+        "nom": "Institut Polytechnique Rural de Formation et de Recherche Appliquée",
         "abre": "IPR/IFRA",
         "condition": "Pour les néo_bacheliers de moins de 26 ans: Sélection de dossier.",
         "frais": "Pour les néo-bacheliers Maliens REG et CL: Frais de candidature: montant de base 2 000 Fcfa; Frais d'inscription de base 5 000 Fcfa; Frais de remise de la carte d'étudiant: mille (1 000) Fcfa.",
@@ -3121,7 +3121,7 @@
         "fac": [
           {
             "li": true,
-            "nom": "Facultés des Sciences et Techniques",
+            "nom": "Faculté des Sciences et Techniques",
             "abre": "FST",
             "condition": "Sans concours pour les néo-bacheliers de moins de 26 ans; sur concours/selection de dossier pour les diplômes des IFM.",
             "frais": "Frais d’inscription cinq mille (5 000) Fcfa; Frais de remise de carte d'étudiant: mille (1 000) Fcfa",
@@ -3216,13 +3216,13 @@
           },
           {
             "li": true,
-            "nom": "Facculté de médecine et d’odonto-stomatologie",
+            "nom": "Faculté de médecine et d’odonto-stomatologie",
             "abre": "FMOS",
             "condition": "Accès: sans concours pour néo bacheliers avec au moins mention assez-bien",
             "frais": "Frais d’inscription cinq mille (5 000) Fcfa; Frais de remise de carte d'étudiant: mille (1 000) Fcfa",
             "licence": [
               {
-                "nom": "DipLôme d’ÉtAt de docteur en médecine / DipLôme d’ÉtAt de docteur en odonto-stomatologie",
+                "nom": "Diplôme d’État de docteur en médecine / Diplôme d’État de docteur en odonto-stomatologie",
                 "debouche": [
                   "Médecin généraliste",
                   "Médecin spécialiste",
@@ -3246,7 +3246,7 @@
             "frais": "Frais d’inscription cinq mille (5 000) Fcfa; Frais de remise de carte d'étudiant: mille (1 000) Fcfa",
             "licence": [
               {
-                "nom": "DipLôme d’ÉtAt de docteur en Pharmacie",
+                "nom": "Diplôme d’État de docteur en Pharmacie",
                 "debouche": [
                   "Pharmacien",
                   "Consultant",
@@ -3342,7 +3342,7 @@
           },
           {
             "li": true,
-            "nom": "Institut Plolytechnique Rural de Formation et de Recherche Appliquée",
+            "nom": "Institut Polytechnique Rural de Formation et de Recherche Appliquée",
             "abre": "IPR/IFRA",
             "condition": "Pour les néo_bacheliers de moins de 26 ans: Sélection de dossier.",
             "frais": "Pour les néo-bacheliers Maliens REG et CL: Frais de candidature: montant de base 2 000 Fcfa; Frais d'inscription de base 5 000 Fcfa; Frais de remise de la carte d'étudiant: mille (1 000) Fcfa.",
@@ -4696,7 +4696,7 @@
       },
       {
         "li": true,
-        "nom": "Institut Plolytechnique Rural de Formation et de Recherche Appliquée",
+        "nom": "Institut Polytechnique Rural de Formation et de Recherche Appliquée",
         "abre": "IPR/IFRA",
         "condition": "Pour les néo_bacheliers de moins de 26 ans: Sélection de dossier.",
         "frais": "Pour les néo-bacheliers Maliens REG et CL: Frais de candidature: montant de base 2 000 Fcfa; Frais d'inscription de base 5 000 Fcfa; Frais de remise de la carte d'étudiant: mille (1 000) Fcfa.",
