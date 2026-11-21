@@ -2,10 +2,7 @@ import { Metadata } from 'next';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AppShowcase } from '@/components/sections/AppShowcase';
 import { AppGallery } from '@/components/sections/AppGallery';
-import { StudentBenefitsSection } from '@/components/sections/StudentBenefitsSection';
-import { FeaturesSection } from '@/components/sections/FeaturesSection';
-import { DownloadSection } from '@/components/sections/DownloadSection';
-import { CTASection } from '@/components/sections/CTASection';
+import { QuickAccessSection } from '@/components/sections/QuickAccessSection';
 import { StructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
@@ -50,12 +47,9 @@ export default function HomePage() {
     <>
       <StructuredData type="softwareApplication" />
       <HeroSection />
+      <QuickAccessSection />
       <AppShowcase />
       <AppGallery />
-      <StudentBenefitsSection />
-      <FeaturesSection />
-      <DownloadSection />
-      <CTASection />
     </>
   );
 }
