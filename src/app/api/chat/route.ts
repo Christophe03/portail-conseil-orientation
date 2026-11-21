@@ -239,9 +239,22 @@ export async function POST(req: NextRequest) {
             : "Voici les établissements réels qui proposent des formations dans ce domaine :\n\n";
 
           relevantUniversities.forEach(u => {
-            fallbackReply += `• [${u.nom}](${u.url}) (${u.type === 'privée' ? 'Privée' : 'Publique'})\n  📍 Localisation : ${u.localisation}\n`;
-            if (u.contact) fallbackReply += `  📞 Contact direct : ${u.contact}\n`;
+            if (u.type === 'publique') {
+              fallbackReply += `• [${u.nom}](${u.url}) (Publique)\n`;
+              (u.facultes || []).slice(0, 2).forEach(f => {
+                fallbackReply += `  🎓 ${f.faculte}\n`;
+                if (f.licences.length > 0) fallbackReply += `  📚 ${f.licences.join(', ')}\n`;
+                if (f.condition) fallbackReply += `  ✅ Accès : ${f.condition}\n`;
+                if (f.frais) fallbackReply += `  💰 Inscription : ${f.frais}\n`;
+              });
+            } else {
+              fallbackReply += `• [${u.nom}](${u.url}) (Privée)\n  📍 ${u.localisation}\n`;
+              if (u.contact) fallbackReply += `  📞 ${u.contact}\n`;
+            }
           });
+          if (relevantUniversities.some(u => u.type === 'privée')) {
+            fallbackReply += "\nℹ️ Pour les écoles privées, les frais varient : appelez l'établissement pour connaître le montant exact.";
+          }
           fallbackReply += "\n💡 Cliquez sur le nom de l'université pour voir sa fiche complète et ses coordonnées.";
         } else {
           fallbackReply = "Avec plaisir ! Pour te proposer les meilleures universités correspondant exactement à ton profil, quel domaine d'études t'intéresse en priorité (Santé, Informatique, Gestion, Droit, Agronomie) ou quelle est ta série du BAC ?";

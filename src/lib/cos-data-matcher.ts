@@ -12,6 +12,13 @@ export interface GroundingUniversity {
   site?: string;
   url: string;
   descriptionFiliere?: string;
+  /** Universités publiques : facultés pertinentes avec conditions d'accès, frais et licences. */
+  facultes?: {
+    faculte: string;
+    condition?: string;
+    frais?: string;
+    licences: string[];
+  }[];
 }
 
 type PriveeJSON = {
@@ -20,6 +27,7 @@ type PriveeJSON = {
   Nom: string;
   Sigle?: string;
   Localisation?: string;
+  Adresse?: string;
   Contact?: string;
   Mail?: string;
   Site?: string;
@@ -32,6 +40,8 @@ type SerieMaliJSON = {
     fac?: {
       nom: string;
       abre?: string;
+      condition?: string;
+      frais?: string;
       licence?: { nom: string; debouche?: string[] }[];
     }[];
   }[];
@@ -147,8 +157,61 @@ export function normalizeUserQuery(userMessage: string): string {
   return q;
 }
 
+/** Minuscule + suppression des accents, pour comparer « Ségou » et « segou ». */
+function fold(text: string): string {
+  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+/** Test d'un mot-clé en mot entier (évite que « ia » corresponde à « social »). */
+function hasKeyword(foldedText: string, keyword: string): boolean {
+  const kw = fold(keyword).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${kw}([^a-z0-9]|$)`).test(foldedText);
+}
+
+/** « Frais d’inscription cinq mille (5 000) Fcfa; … » → « 5 000 FCFA » */
+export function extractFees(frais?: string): string | undefined {
+  if (!frais) return undefined;
+  const amount = frais.match(/\(([\d\s .]+)\)\s*f\s?cfa/i) || frais.match(/(\d[\d\s .]*)\s*f\s?cfa/i);
+  return amount ? `${amount[1].trim()} FCFA` : frais.trim().slice(0, 90);
+}
+
+// Mots-clés de localisation
+const CITY_KEYWORDS: Record<string, string[]> = {
+  bamako: ['bamako', 'aci', 'hamdallaye', 'sogoniko', 'sébénikoro', 'djélibougou', 'quinzambougou', 'boulkassoumbougou', 'banankabougou', 'magnambougou', 'niamakoro', 'hippodrome', 'bacodjicoroni', 'djicoroni', 'kalabancoura', 'kalabancoro', 'yirimadio', 'sotuba', 'sénou', 'kabala', 'daoudabougou', 'badalabougou', 'lafiabougou', 'missira', 'faladié'],
+  kati: ['kati'],
+  ségou: ['ségou'],
+  kayes: ['kayes'],
+  sikasso: ['sikasso'],
+  mopti: ['mopti'],
+  gao: ['gao'],
+  tombouctou: ['tombouctou'],
+  koutiala: ['koutiala'],
+  kita: ['kita'],
+  koulikoro: ['koulikoro', 'katibougou']
+};
+
+// Mots-clés de domaines (recherchés dans les noms d'établissements, facultés, licences et débouchés)
+const DOMAIN_KEYWORDS: Record<string, string[]> = {
+  santé: ['santé', 'médecine', 'pharmacie', 'infirmier', 'infirmière', 'sage-femme', 'médical', 'médicale', 'odonto-stomatologie', 'socio sanitaires', 'paramédical'],
+  informatique: ['informatique', 'génie logiciel', 'réseau', 'réseaux', 'cyber', 'cybersécurité', 'programmeur', 'programmation', 'développeur', 'data', 'numérique', 'télécommunications', 'digital'],
+  gestion: ['gestion', 'commerce', 'finance', 'finances', 'comptabilité', 'management', 'business', 'marketing', 'banque', 'entreprise', 'comptable', 'économie', 'économiques', 'audit'],
+  droit: ['droit', 'juridique', 'juridiques', 'justice', 'avocat', 'sciences politiques'],
+  journalisme: ['journalisme', 'communication', 'presse', 'média', 'médias'],
+  agronomie: ['agronomie', 'agriculture', 'agricole', 'élevage', 'environnement', 'forestières', 'halieutique', 'aquaculture', 'agro-business'],
+  mines: ['mines', 'géologie', 'pétrole', 'énergie', 'pétrolier', 'minière'],
+  génie: ['génie civil', 'génie électrique', 'génie mécanique', 'électrotechnique', 'électronique', 'mécanique', 'bâtiment', 'btp', 'industriel', 'industrielle'],
+  enseignement: ['enseignement', 'éducation', 'maîtres', 'enseignant'],
+  lettres: ['lettres', 'langues', 'anglais', 'linguistique', 'histoire', 'géographie', 'sociologie', 'philosophie', 'psychologie']
+};
+
+const SERIES_KEYWORDS = ['tse', 'tsexp', 'tss', 'tal', 'tll', 'tseco', 'gco', 'cf', 'gc', 'gm', 'gmi', 'geln', 'gen'];
+
+const MAX_RESULTS = 8;
+
 /**
  * Recherche les universités (privées et publiques) correspondant au message utilisateur.
+ * Les critères détectés (série, domaine, ville) se cumulent : un établissement doit satisfaire
+ * TOUS les critères exprimés, pas seulement l'un d'eux.
  * Prend en compte l'historique récent de la conversation pour le contexte (ex: "et à Kayes ?").
  */
 export function findRelevantUniversities(
@@ -168,147 +231,126 @@ export function findRelevantUniversities(
 
   const query = normalizeUserQuery(combinedQuery);
   if (!query) return [];
+  const foldedQuery = fold(query);
 
-  // Mots-clés de localisation
-  const cityKeywords: Record<string, string[]> = {
-    bamako: ['bamako', 'aci', 'hamdallaye', 'sogoniko', 'sébénikoro', 'sebenikoro', 'djélibougou', 'quinzambougou', 'boulkassoumbougou', 'banankabougou', 'magnambougou', 'niamakoro', 'hippodrome', 'bacodjicoroni', 'kalabancoura', 'kalabancoro', 'yirimadio', 'sotuba', 'sénou', 'kabala'],
-    kati: ['kati'],
-    ségou: ['ségou', 'segou'],
-    kayes: ['kayes'],
-    sikasso: ['sikasso'],
-    mopti: ['mopti'],
-    gao: ['gao'],
-    tombouctou: ['tombouctou'],
-    koutiala: ['koutiala'],
-    kita: ['kita'],
-    koulikoro: ['koulikoro']
-  };
+  const matchedSeries = SERIES_KEYWORDS.filter((s) => hasKeyword(foldedQuery, s));
 
-  // Mots-clés de domaines/spécialités
-  const domainKeywords: Record<string, string[]> = {
-    santé: ['santé', 'sante', 'médecine', 'medecine', 'pharmacie', 'infirmier', 'sage-femme', 'biologie', 'médical'],
-    informatique: ['informatique', 'technologie', 'génie logiciel', 'reseau', 'réseau', 'cyber', 'code', 'programmeur', 'développeur', 'data', 'ia'],
-    gestion: ['gestion', 'commerce', 'finance', 'comptabilité', 'comptabilite', 'management', 'business', 'marketing', 'banque', 'entreprise', 'comptable'],
-    droit: ['droit', 'juridique', 'justice', 'avocat'],
-    journalisme: ['journalisme', 'communication', 'presse', 'média', 'media'],
-    agronomie: ['agronomie', 'agriculture', 'élevage', 'environnement'],
-    mines: ['mine', 'géologie', 'geologie', 'petrole', 'énergie']
-  };
+  // On privilégie la dernière ville mentionnée (« et à Kayes ? »)
+  const foldedLastMessage = fold(normalizeUserQuery(userMessage));
+  const citiesIn = (text: string) =>
+    Object.keys(CITY_KEYWORDS).filter((city) => CITY_KEYWORDS[city].some((kw) => hasKeyword(text, kw)));
+  const citiesInLastMessage = citiesIn(foldedLastMessage);
+  const detectedCities = citiesInLastMessage.length > 0 ? citiesInLastMessage : citiesIn(foldedQuery);
 
-  // Mots-clés de séries du BAC
-  const seriesKeywords = ['tse', 'tsexp', 'tss', 'tal', 'tll', 'tseco', 'gco', 'cf', 'gc', 'gm', 'gmi', 'geln', 'gen'];
-  const matchedSeries = seriesKeywords.filter(s => new RegExp(`\\b${s}\\b`, 'i').test(query));
-
-  // Détection des villes ou domaines dans la requête (on privilégie la dernière ville mentionnée si présent)
-  const rawLastMessageQuery = normalizeUserQuery(userMessage);
-  const citiesInLastMessage = Object.keys(cityKeywords).filter(city => 
-    cityKeywords[city].some(kw => rawLastMessageQuery.includes(kw))
+  const detectedDomains = Object.keys(DOMAIN_KEYWORDS).filter((dom) =>
+    DOMAIN_KEYWORDS[dom].some((kw) => hasKeyword(foldedQuery, kw))
   );
+  const matchesDomain = (foldedText: string) =>
+    detectedDomains.some((dom) => DOMAIN_KEYWORDS[dom].some((kw) => hasKeyword(foldedText, kw)));
+  const matchesCity = (foldedText: string) =>
+    detectedCities.some((city) => CITY_KEYWORDS[city].some((kw) => hasKeyword(foldedText, kw)));
 
-  const detectedCities = citiesInLastMessage.length > 0 
-    ? citiesInLastMessage 
-    : Object.keys(cityKeywords).filter(city => cityKeywords[city].some(kw => query.includes(kw)));
-
-  const detectedDomains = Object.keys(domainKeywords).filter(dom =>
-    domainKeywords[dom].some(kw => query.includes(kw))
-  );
-
-  const matches: GroundingUniversity[] = [];
+  const namedMatches: GroundingUniversity[] = [];
+  const publicMatches: GroundingUniversity[] = [];
+  const privateMatches: GroundingUniversity[] = [];
   const seenIds = new Set<string>();
 
-  // 1. Filtrer les universités privées
-  for (const u of privees) {
-    if (!u.Nom) continue;
-    const nomLoc = `${u.Nom} ${u.Sigle || ''} ${u.Localisation || ''}`.toLowerCase();
-    
-    let isMatch = false;
-
-    // Correspondance exacte ou partielle nom/sigle
-    if (query.includes(u.Nom.toLowerCase()) || (u.Sigle && query.includes(u.Sigle.toLowerCase()))) {
-      isMatch = true;
-    }
-
-    // Match par ville
-    if (!isMatch && detectedCities.length > 0) {
-      if (detectedCities.some(city => cityKeywords[city].some(kw => nomLoc.includes(kw)))) {
-        isMatch = true;
-      }
-    }
-
-    // Match par domaine
-    if (!isMatch && detectedDomains.length > 0) {
-      if (detectedDomains.some(dom => domainKeywords[dom].some(kw => nomLoc.includes(kw)))) {
-        isMatch = true;
-      }
-    }
-
-    if (isMatch && !seenIds.has(u.ID)) {
-      seenIds.add(u.ID);
-      const slug = `${u.Sigle ? slugify(u.Sigle) : slugify(u.Nom)}-${slugify(u.ID || u.Nom)}`;
-      matches.push({
-        id: u.ID,
-        nom: u.Nom,
-        sigle: u.Sigle,
-        type: 'privée',
-        localisation: u.Localisation || 'Bamako',
-        contact: u.Contact ? String(u.Contact).trim() : undefined,
-        site: u.Site ? String(u.Site).trim() : undefined,
-        url: `/universites/privees/${slug}`
-      });
-    }
-
-    if (matches.length >= 8) break;
-  }
-
-  // 2. Filtrer les universités publiques depuis series_mali.json
+  // 1. Universités publiques : filtrées par série, puis par domaine au niveau des facultés et licences
   for (const serie of seriesMali) {
-    const isSerieMatch = matchedSeries.some(ms => serie.nom.toLowerCase().includes(ms));
-    
+    const isSerieMatch = matchedSeries.length === 0 || matchedSeries.some((ms) => hasKeyword(fold(serie.nom), ms));
+
     for (const univ of serie.universite || []) {
       if (!univ.nom) continue;
-      const univLoc = `${univ.nom}`.toLowerCase();
-      let isMatch = false;
-
-      if (isSerieMatch || query.includes(univ.nom.toLowerCase())) {
-        isMatch = true;
-      }
-
-      if (!isMatch && detectedCities.length > 0) {
-        if (detectedCities.some(city => cityKeywords[city].some(kw => univLoc.includes(kw)))) {
-          isMatch = true;
-        }
-      }
-
-      if (!isMatch && detectedDomains.length > 0) {
-        const facNames = (univ.fac || []).map(f => `${f.nom} ${f.abre || ''}`).join(' ').toLowerCase();
-        if (detectedDomains.some(dom => domainKeywords[dom].some(kw => facNames.includes(kw)))) {
-          isMatch = true;
-        }
-      }
-
       const publicId = `PUB-${slugify(univ.nom)}`;
-      if (isMatch && !seenIds.has(publicId)) {
-        seenIds.add(publicId);
-        const serieSlug = slugify(serie.nom);
-        const univSlug = slugify(univ.nom);
-        const faculties = (univ.fac || []).slice(0, 3).map(f => f.abre || f.nom).join(', ');
+      if (seenIds.has(publicId)) continue;
 
-        matches.push({
-          id: publicId,
-          nom: univ.nom,
-          type: 'publique',
-          localisation: 'Mali (Publique)',
-          url: `/universites/publiques/${serieSlug}/${univSlug}`,
-          descriptionFiliere: faculties ? `Facultés: ${faculties}` : undefined
-        });
-      }
+      const foldedName = fold(univ.nom);
+      const isNamed = foldedQuery.includes(foldedName);
+      if (!isNamed && !isSerieMatch) continue;
+      // Sans série ni domaine, lister des publiques n'apporte rien de ciblé
+      if (!isNamed && matchedSeries.length === 0 && detectedDomains.length === 0) continue;
 
-      if (matches.length >= 12) break;
+      // Les publiques n'ont pas d'adresse dans les données : on n'écarte que si une autre ville que Bamako
+      // est demandée et qu'elle n'apparaît pas dans le nom (ex. « Université de Ségou »).
+      const otherCities = detectedCities.filter((c) => c !== 'bamako');
+      if (!isNamed && otherCities.length > 0 && !otherCities.some((c) => CITY_KEYWORDS[c].some((kw) => hasKeyword(foldedName, kw)))) continue;
+      // « à Bamako » : écarter les universités dont le nom désigne une autre ville (ex. « Université de Ségou »)
+      const namesOtherCity = Object.keys(CITY_KEYWORDS)
+        .filter((c) => c !== 'bamako' && !detectedCities.includes(c))
+        .some((c) => CITY_KEYWORDS[c].some((kw) => hasKeyword(foldedName, kw)));
+      if (!isNamed && detectedCities.length > 0 && namesOtherCity) continue;
+
+      const faculties = univ.fac || [];
+      // Les débouchés citent souvent des métiers transverses (« informatique », « santé ») : on ne regarde
+      // que l'intitulé de la licence pour rester pertinent.
+      const licenceText = (l: { nom: string }) => fold(l.nom);
+      const relevantFacs = detectedDomains.length === 0
+        ? faculties
+        : faculties.filter((f) =>
+            matchesDomain(fold(`${f.nom} ${f.abre || ''}`)) || (f.licence || []).some((l) => matchesDomain(licenceText(l)))
+          );
+      if (!isNamed && relevantFacs.length === 0) continue;
+
+      const shownFacs = (relevantFacs.length > 0 ? relevantFacs : faculties).slice(0, 3);
+      const facultes = shownFacs.map((f) => ({
+        faculte: f.abre ? `${f.abre} (${f.nom})` : f.nom,
+        condition: f.condition?.trim(),
+        frais: extractFees(f.frais),
+        licences: (f.licence || [])
+          .filter((l) => detectedDomains.length === 0 || matchesDomain(licenceText(l)))
+          .slice(0, 3)
+          .map((l) => l.nom.trim()),
+      }));
+
+      seenIds.add(publicId);
+      const entry: GroundingUniversity = {
+        id: publicId,
+        nom: univ.nom,
+        type: 'publique',
+        localisation: 'Mali (Publique)',
+        url: `/universites/publiques/${slugify(serie.nom)}/${slugify(univ.nom)}`,
+        descriptionFiliere: `Facultés: ${shownFacs.map((f) => f.abre || f.nom).join(', ')}`,
+        facultes,
+      };
+      (isNamed ? namedMatches : publicMatches).push(entry);
     }
-    if (matches.length >= 12) break;
   }
 
-  return matches.slice(0, 10);
+  // 2. Universités privées : seuls le nom et l'adresse sont connus, donc le domaine se lit dans le nom
+  for (const u of privees) {
+    if (!u.Nom || seenIds.has(u.ID)) continue;
+    const foldedName = fold(`${u.Nom} ${u.Sigle || ''}`);
+    const foldedPlace = fold(`${u.Localisation || ''} ${u.Adresse || ''}`);
+
+    const isNamed = foldedQuery.includes(fold(u.Nom)) || (!!u.Sigle && u.Sigle.length >= 3 && hasKeyword(foldedQuery, u.Sigle));
+    if (!isNamed) {
+      if (detectedDomains.length === 0 && detectedCities.length === 0) continue;
+      if (detectedDomains.length > 0 && !matchesDomain(foldedName)) continue;
+      if (detectedCities.length > 0 && !matchesCity(foldedPlace)) continue;
+    }
+
+    seenIds.add(u.ID);
+    const slug = `${u.Sigle ? slugify(u.Sigle) : slugify(u.Nom)}-${slugify(u.ID || u.Nom)}`;
+    const entry: GroundingUniversity = {
+      id: u.ID,
+      nom: u.Nom,
+      sigle: u.Sigle,
+      type: 'privée',
+      localisation: u.Localisation || 'Mali',
+      contact: u.Contact ? String(u.Contact).trim() : undefined,
+      site: u.Site ? String(u.Site).trim() : undefined,
+      url: `/universites/privees/${slug}`
+    };
+    (isNamed ? namedMatches : privateMatches).push(entry);
+  }
+
+  // Établissements cités nommément d'abord, puis publiques (frais et conditions connus), puis privées
+  const publicSlots = privateMatches.length > 0 ? Math.min(publicMatches.length, 4) : MAX_RESULTS;
+  return [
+    ...namedMatches,
+    ...publicMatches.slice(0, publicSlots),
+    ...privateMatches,
+  ].slice(0, MAX_RESULTS);
 }
 
 /**
@@ -327,7 +369,16 @@ export function formatGroundingContext(universities: GroundingUniversity[]): str
     text += `   - Localisation: ${u.localisation}\n`;
     if (u.contact) text += `   - Contact: ${u.contact}\n`;
     if (u.site) text += `   - Site web: ${u.site}\n`;
-    if (u.descriptionFiliere) text += `   - ${u.descriptionFiliere}\n`;
+    if (u.facultes && u.facultes.length > 0) {
+      u.facultes.forEach((f) => {
+        text += `   - Faculté ${f.faculte}\n`;
+        if (f.condition) text += `     · Condition d'accès : ${f.condition}\n`;
+        if (f.frais) text += `     · Frais d'inscription : ${f.frais}\n`;
+        if (f.licences.length > 0) text += `     · Licences : ${f.licences.join(' ; ')}\n`;
+      });
+    } else if (u.descriptionFiliere) {
+      text += `   - ${u.descriptionFiliere}\n`;
+    }
     text += `   - Lien fiche du site: [${u.nom}](${u.url})\n\n`;
   });
 
