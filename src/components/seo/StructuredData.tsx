@@ -1,5 +1,6 @@
 import React from 'react';
 import { APP_DOWNLOAD_URL } from '@/lib/app-links';
+import { APP_FACTS } from '@/lib/app-facts';
 import { CONTACT_EMAIL } from '@/lib/contact';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.conseil-orientation-mali.com';
@@ -12,26 +13,39 @@ interface StructuredDataProps {
 export function StructuredData({ type = 'website', data }: StructuredDataProps) {
   const baseUrl = SITE_URL;
 
+  // Identité de l'organisation pour Google (panneau de connaissances, logo dans les résultats).
+  // Coordonnées identiques à celles du pied de page et de /support : Google recoupe ces informations.
   const defaultData = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': 'EducationalOrganization',
+    '@id': `${baseUrl}/#organization`,
     name: 'Conseil d\'Orientation Mali',
-    alternateName: 'Conseil d\'Orientation',
-    description: 'Portail national d\'orientation scolaire et universitaire au Mali. Répertoire officiel des universités publiques et privées, séries du bac et application mobile Android.',
+    alternateName: ['Conseil d\'Orientation', 'COS Mali'],
+    description: 'Portail gratuit d\'orientation post-bac au Mali : universités publiques et écoles privées agréées, séries du Bac, bourse CENOU, inscription Campus Mali et conseiller IA.',
     url: baseUrl,
-    logo: `${baseUrl}/logo_full.png`,
-    image: `${baseUrl}/app_icon.png`,
-    foundingDate: '2023',
-    foundingLocation: {
-      '@type': 'Place',
-      name: 'Mali',
-      address: {
-        '@type': 'PostalAddress',
-        addressCountry: 'ML',
-        addressLocality: 'Kati Koko',
-        addressRegion: 'Koulikoro',
-      },
+    logo: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}/app_icon.png`,
+      width: 512,
+      height: 512,
     },
+    image: `${baseUrl}/opengraph-image`,
+    email: CONTACT_EMAIL,
+    telephone: '+223 92 72 25 64',
+    foundingDate: '2023',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Kati Koko',
+      addressRegion: 'Koulikoro',
+      addressCountry: 'ML',
+    },
+    knowsAbout: [
+      'Orientation scolaire et universitaire',
+      'Universités du Mali',
+      'Baccalauréat malien',
+      'Bourse nationale CENOU',
+      'Campus Mali',
+    ],
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -46,44 +60,30 @@ export function StructuredData({ type = 'website', data }: StructuredDataProps) 
         availableLanguage: ['French'],
       },
     ],
+    // Profils officiels liés dans le pied de page
     sameAs: [
       'https://facebook.com/conseilorientation',
-      'https://wa.me/22392722564',
+      'https://www.linkedin.com/company/conseil-d-orientation-mali/',
     ],
     areaServed: {
       '@type': 'Country',
       name: 'Mali',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'XOF',
-      availability: 'https://schema.org/InStock',
     },
   };
 
   const websiteData = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${baseUrl}/#website`,
+    // `name` = nom affiché par Google au-dessus des résultats (« site name »)
     name: 'Conseil d\'Orientation Mali',
-    alternateName: 'Conseil d\'Orientation',
+    alternateName: ['Conseil d\'Orientation', 'conseil-orientation-mali.com'],
     url: baseUrl,
-    description: 'Portail officiel d\'orientation scolaire et universitaire au Mali. Annuaire de plus de 190 universités privées et universités publiques, simulation de bourse nationale et conseiller IA.',
-    inLanguage: 'fr-FR',
-    copyrightYear: new Date().getFullYear(),
-    publisher: {
-      '@type': 'Organization',
-      name: 'Conseil d\'Orientation Mali',
-      logo: `${baseUrl}/logo_full.png`,
-    },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${baseUrl}/universites?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    description: 'Où étudier après le Bac au Mali : universités publiques et privées, conditions d\'accès, frais, bourse CENOU et conseiller IA gratuit.',
+    inLanguage: 'fr-ML',
+    publisher: { '@id': `${baseUrl}/#organization` },
+    // Pas de SearchAction : l'ancienne pointait vers /universites?q=…, que la page ne gère pas,
+    // et Google n'affiche plus de champ de recherche dans les résultats.
   };
 
   const mobileAppData = {
@@ -97,7 +97,7 @@ export function StructuredData({ type = 'website', data }: StructuredDataProps) 
     installUrl: APP_DOWNLOAD_URL,
     description: 'Application mobile d\'orientation scolaire au Mali avec simulateur d\'éligibilité aux bourses nationales CENOU, répertoires des universités et conseiller intelligent.',
     screenshot: `${baseUrl}/images/app/app-mockup-1.webp`,
-    softwareVersion: '1.0.0',
+    softwareVersion: APP_FACTS.version.replace(/^v/, ''),
     datePublished: '2023-09-01',
     offers: {
       '@type': 'Offer',
@@ -120,7 +120,7 @@ export function StructuredData({ type = 'website', data }: StructuredDataProps) 
     url: baseUrl,
     description: 'Solution d\'orientation post-baccalauréat au Mali intégrant un moteur d\'orientation par série du BAC et un annuaire national d\'établissements d\'enseignement supérieur.',
     screenshot: `${baseUrl}/images/app/app-mockup-1.webp`,
-    softwareVersion: '2.0.0',
+    softwareVersion: APP_FACTS.version.replace(/^v/, ''),
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -223,7 +223,7 @@ export function UniversityStructuredData({
   const univData: Record<string, any> = {
     '@context': 'https://schema.org',
     '@type': 'CollegeOrUniversity',
-    name: name,
+    name,
     alternateName: acronym ? [acronym] : undefined,
     url: fullUrl,
     description:
