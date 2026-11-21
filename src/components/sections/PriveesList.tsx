@@ -204,7 +204,7 @@ export function PriveesList({ items }: { items: Privee[] }) {
       </div>
 
       {/* Cards Grid */}
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {paginatedItems.map((u) => {
           const slug = `${u.Sigle ? slugify(u.Sigle) : slugify(u.Nom)}-${slugify(u.ID || u.Nom)}`;
           const hasLogo = u.Logo && u.Logo.trim() !== '' && u.Logo.trim() !== '/logo_appbar.png';
@@ -216,7 +216,7 @@ export function PriveesList({ items }: { items: Privee[] }) {
             <Link
               key={u.ID}
               href={`/universites/privees/${slug}`}
-              className="group rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#112240] p-6 shadow-card hover:border-[#13508F]/50 dark:hover:border-[#3B9DF8]/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+              className="group min-w-0 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#112240] p-6 shadow-card hover:border-[#13508F]/50 dark:hover:border-[#3B9DF8]/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Header with Logo & Badges */}
@@ -252,7 +252,7 @@ export function PriveesList({ items }: { items: Privee[] }) {
                     {u.Localisation && (
                       <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                         <MapPinIcon className="h-3.5 w-3.5 flex-shrink-0 text-[#3B9DF8]" />
-                        <span className="truncate">{normalizeCity(u.Localisation)}</span>
+                        <span className="min-w-0 truncate">{normalizeCity(u.Localisation)}</span>
                       </div>
                     )}
                   </div>
@@ -273,14 +273,14 @@ export function PriveesList({ items }: { items: Privee[] }) {
                 {cleanPhone && (
                   <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 py-1.5 px-2.5 rounded-lg bg-slate-50 dark:bg-[#0a192f] border border-slate-100 dark:border-slate-800/80 mb-2">
                     <PhoneIcon className="w-3.5 h-3.5 text-[#3B9DF8] flex-shrink-0" />
-                    <span className="truncate">{cleanPhone}</span>
+                    <span className="min-w-0 truncate">{cleanPhone}</span>
                   </div>
                 )}
               </div>
 
               {/* Card Footer Action */}
               <div className="pt-4 mt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-[#13508F] dark:text-[#3B9DF8] group-hover:underline">
-                <span>Voir la fiche & filières</span>
+                <span>Voir la fiche & les contacts</span>
                 <ArrowRightIcon className="h-3.5 w-3.5 transform group-hover:translate-x-1.5 transition-transform" />
               </div>
             </Link>

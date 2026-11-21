@@ -83,7 +83,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const name = university.Nom;
   const acronym = university.Sigle ? ` (${university.Sigle})` : '';
   const location = university.Localisation || 'au Mali';
-  const title = `${name}${acronym} — Adresse, contact & filières | Mali`;
+  const title = `${name}${acronym} — Adresse & contacts | Mali`;
   const description = `${name}${acronym}, établissement supérieur privé agréé à ${location}, Mali. Téléphone, email, arrêté ministériel et modalités d'inscription.`;
   const path = `/universites/privees/${params.slug}`;
 
@@ -136,10 +136,13 @@ export default function PriveeDetailPage({ params }: { params: { slug: string } 
   const cleanAdresse = String(u.Adresse || '').trim();
   const hasContactInfo = cleanContact || cleanMail || cleanSite || cleanFacebook || cleanAdresse;
 
-  // Clean phone number for WhatsApp and Tel
-  const numericPhone = cleanContact.replace(/\D/g, '');
-  const isMaliPhone = numericPhone.length === 8;
-  const whatsappNumber = isMaliPhone ? `223${numericPhone}` : numericPhone;
+  // Several numbers may be listed ("76 26 36 39 / 66 75 21 13"): dial the first one only.
+  const firstPhoneDigits = (cleanContact.split(/[\/;,]/)[0] || '').replace(/\D/g, '');
+  const localPhone = firstPhoneDigits.startsWith('223') && firstPhoneDigits.length === 11
+    ? firstPhoneDigits.slice(3)
+    : firstPhoneDigits;
+  const numericPhone = localPhone.length === 8 ? `223${localPhone}` : '';
+  const whatsappNumber = numericPhone;
 
   // Maps URL
   const mapsQuery = encodeURIComponent(`${u.Nom} ${cleanAdresse || u.Localisation || 'Bamako Mali'}`);
@@ -170,7 +173,7 @@ export default function PriveeDetailPage({ params }: { params: { slug: string } 
         />
         {/* Breadcrumb & Back */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <nav className="flex items-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <nav aria-label="Fil d'Ariane" className="flex min-w-0 flex-wrap items-center gap-y-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             <Link href="/" className="hover:text-[#13508F] dark:hover:text-[#3B9DF8]">Accueil</Link>
             <span className="mx-2">/</span>
             <Link href="/universites" className="hover:text-[#13508F] dark:hover:text-[#3B9DF8]">Universités</Link>
@@ -251,13 +254,13 @@ export default function PriveeDetailPage({ params }: { params: { slug: string } 
 
             {/* Action Buttons Bar */}
             <div className="flex flex-wrap items-center gap-2.5 pt-4 pb-2 border-t border-slate-100 dark:border-slate-800">
-              {cleanContact && (
+              {numericPhone && (
                 <a
-                  href={`tel:${cleanContact.replace(/\D/g, '')}`}
+                  href={`tel:+${numericPhone}`}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#13508F] hover:bg-[#0e3a6a] text-white text-xs sm:text-sm font-semibold transition-all shadow-sm min-h-[42px]"
                 >
                   <PhoneIcon className="w-4 h-4" />
-                  <span>Appeler ({cleanContact})</span>
+                  <span>Appeler ({`+223 ${localPhone.replace(/(\d{2})(?=\d)/g, '$1 ')}`})</span>
                 </a>
               )}
 

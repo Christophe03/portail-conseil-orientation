@@ -101,7 +101,7 @@ export default function PubliquesSeriesPage() {
                       <AcademicCapIcon className="w-5 h-5" />
                     </div>
                     <span className="text-xs px-2.5 py-1 rounded-full font-semibold bg-slate-100 dark:bg-[#0a192f] text-slate-600 dark:text-slate-300">
-                      {univCount} {univCount > 1 ? 'universités' : 'université'}
+                      {univCount} {univCount > 1 ? 'universités accessibles' : 'université accessible'}
                     </span>
                   </div>
                   <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#13508F] dark:group-hover:text-[#3B9DF8] transition-colors leading-snug mb-2">

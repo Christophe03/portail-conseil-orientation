@@ -165,7 +165,7 @@ export default function SerieDetailPage({ params }: { params: { abre: string } }
         />
         {/* Breadcrumbs & Back */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <nav className="flex items-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <nav aria-label="Fil d'Ariane" className="flex min-w-0 flex-wrap items-center gap-y-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             <Link href="/" className="hover:text-[#13508F] dark:hover:text-[#3B9DF8]">Accueil</Link>
             <span className="mx-2">/</span>
             <Link href="/universites" className="hover:text-[#13508F] dark:hover:text-[#3B9DF8]">Universités</Link>
