@@ -1,9 +1,48 @@
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { COS_SYSTEM_PROMPT } from '@/lib/cos-system-prompt';
+import { COS_KNOWLEDGE } from '@/lib/cos-knowledge';
+import { sanitizeInternalLinks } from '@/lib/cos-links';
 import { findRelevantUniversities, formatGroundingContext, normalizeUserQuery } from '@/lib/cos-data-matcher';
 
 export const runtime = 'nodejs';
+
+// Sur une connexion lente, Node (≥ 20) abandonne chaque tentative IPv4/IPv6 après 250 ms et
+// l'appel à Gemini échoue en « fetch failed / ETIMEDOUT » environ 2 fois sur 3 (mesuré en local).
+// 2 s par tentative supprime ces échecs sans effet sur une connexion rapide.
+setDefaultAutoSelectFamilyAttemptTimeout(2000);
+// Les modèles « thinking » répondent en 6 à 20 s : laisser à la fonction le temps de finir (Vercel).
+export const maxDuration = 60;
+
+/**
+ * Modèles essayés dans l'ordre. Choisis après un test réel (novembre 2026) sur une question d'élève :
+ * - gemini-3-flash-preview : ~3-13 s, réponses justes et concrètes (calcul de bourse exact) ;
+ * - gemini-flash-lite-latest : ~2-4 s ; seul il invente, mais avec COS_KNOWLEDGE il reste honnête :
+ *   bon second choix quand le premier est en quota (429) ou surchargé (503) ;
+ * - gemini-3.6-flash : qualité équivalente au premier mais souvent > 20 s quand Google est chargé.
+ * Les modèles Pro (gemini-pro-latest, gemini-3.1-pro-preview) renvoient « quota dépassé » sur
+ * l'offre gratuite : activez la facturation Google AI Studio puis définissez par exemple
+ * GEMINI_MODELS="gemini-pro-latest,gemini-3-flash-preview" pour les utiliser sans changer le code.
+ */
+const DEFAULT_MODELS = ['gemini-3-flash-preview', 'gemini-flash-lite-latest', 'gemini-3.6-flash'];
+const MODELS = (process.env.GEMINI_MODELS || '')
+  .split(',')
+  .map((m) => m.trim())
+  .filter(Boolean);
+const MODELS_TO_TRY = MODELS.length > 0 ? MODELS : DEFAULT_MODELS;
+
+/** Délai par modèle et budget total, sous la limite maxDuration. */
+const PER_MODEL_TIMEOUT_MS = 22000;
+const TOTAL_BUDGET_MS = 45000;
+
+/** Niveau de réflexion des modèles Gemini 3+ : « low » garde une bonne qualité pour ~2x moins d'attente. */
+function thinkingConfigFor(model: string) {
+  if (!/^gemini-(3|4)|^gemini-pro-latest/.test(model)) return undefined;
+  const level = (process.env.GEMINI_THINKING_LEVEL || 'LOW').toUpperCase();
+  const valid = Object.values(ThinkingLevel) as string[];
+  return { thinkingLevel: (valid.includes(level) ? level : 'LOW') as ThinkingLevel };
+}
 
 /**
  * Classificateur local de secours (utilisé quand l'API Gemini n'est pas disponible ou en quota 429)
@@ -103,7 +142,7 @@ export async function POST(req: NextRequest) {
     const relevantUniversities = findRelevantUniversities(userPrompt, recentMessages);
     const groundingContext = formatGroundingContext(relevantUniversities);
 
-    const fullSystemInstruction = `${COS_SYSTEM_PROMPT}\n\n${groundingContext}`;
+    const fullSystemInstruction = `${COS_SYSTEM_PROMPT}\n\n${COS_KNOWLEDGE}\n\n${groundingContext}`;
 
     const contents = recentMessages.map((m: any) => ({
       role: m.role === 'user' ? 'user' : 'model',
@@ -111,17 +150,30 @@ export async function POST(req: NextRequest) {
     }));
 
     let jsonResponseText = '';
-    let lastError: any = null;
 
     if (apiKey && apiKey.trim() !== '') {
       const ai = new GoogleGenAI({ apiKey });
-      const modelsToTry = ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'];
+      const startedAt = Date.now();
 
-      for (const modelName of modelsToTry) {
+      // Coupure réseau ou surcharge passagère côté Google : une nouvelle tentative sur le même modèle
+      // réussit souvent ; un quota (429) ou un modèle retiré (404) passe directement au suivant.
+      const attempts = MODELS_TO_TRY.flatMap((m) => [{ model: m, retry: false }, { model: m, retry: true }]);
+      let lastFailureTransient = false;
+
+      for (const { model: modelName, retry } of attempts) {
+        if (jsonResponseText) break;
+        if (retry && !lastFailureTransient) continue;
+        const remaining = TOTAL_BUDGET_MS - (Date.now() - startedAt);
+        if (remaining < 3000) break; // plus assez de temps : passer au moteur local
+        if (retry) {
+          if (remaining < 10000) continue;
+          await new Promise((r) => setTimeout(r, 700));
+        }
+        let timer: ReturnType<typeof setTimeout> | undefined;
         try {
-          const timeoutPromise = new Promise((_, reject) =>
-            setTimeout(() => reject(new Error('TIMEOUT')), 12000)
-          );
+          const timeoutPromise = new Promise<never>((_, reject) => {
+            timer = setTimeout(() => reject(new Error('TIMEOUT')), Math.min(PER_MODEL_TIMEOUT_MS, remaining));
+          });
 
           const apiCallPromise = ai.models.generateContent({
             model: modelName,
@@ -129,18 +181,23 @@ export async function POST(req: NextRequest) {
             config: {
               systemInstruction: fullSystemInstruction,
               temperature: 0.4,
-              responseMimeType: 'application/json'
+              responseMimeType: 'application/json',
+              thinkingConfig: thinkingConfigFor(modelName),
             }
           });
 
-          const response: any = await Promise.race([apiCallPromise, timeoutPromise]);
+          const response = await Promise.race([apiCallPromise, timeoutPromise]);
+          lastFailureTransient = false;
           if (response?.text) {
             jsonResponseText = response.text;
             break; // Succès !
           }
         } catch (err: any) {
-          lastError = err;
-          console.warn(`[COS Gemini ${modelName} notice]:`, err?.message || err);
+          const message = String(err?.message || err);
+          lastFailureTransient = /fetch failed|ECONNRESET|ETIMEDOUT|"code":\s*503|UNAVAILABLE/i.test(message);
+          console.warn(`[COS Gemini ${modelName}${retry ? ' (2e essai)' : ''} notice]:`, message.slice(0, 200));
+        } finally {
+          clearTimeout(timer);
         }
       }
     }
@@ -156,18 +213,22 @@ export async function POST(req: NextRequest) {
         let replyText = parsed.reponse || parsed.reply || jsonResponseText;
         
         // Normalisation des listes à puces avec astérisques en tirets lisibles, tout en conservant le gras (**texte**)
-        replyText = replyText
-          .replace(/^(\s*)\*\s+/gm, '$1- ')
-          .replace(/(^|[^*])\*([^*\n]+)\*([^*]|$)/g, '$1$2$3');
+        replyText = sanitizeInternalLinks(
+          replyText
+            .replace(/^(\s*)\*\s+/gm, '$1- ')
+            .replace(/(^|[^*])\*([^*\n]+)\*([^*]|$)/g, '$1$2$3')
+        );
 
         const intention = parsed.intention || 'question_orientation';
         const suggestions = parsed.suggestions || getContextualSuggestions(userPrompt, intention);
 
         return NextResponse.json({ reply: replyText, intention, suggestions });
       } catch (e) {
-        let cleanedReply = jsonResponseText
-          .replace(/^(\s*)\*\s+/gm, '$1- ')
-          .replace(/(^|[^*])\*([^*\n]+)\*([^*]|$)/g, '$1$2$3');
+        const cleanedReply = sanitizeInternalLinks(
+          jsonResponseText
+            .replace(/^(\s*)\*\s+/gm, '$1- ')
+            .replace(/(^|[^*])\*([^*\n]+)\*([^*]|$)/g, '$1$2$3')
+        );
         const suggestions = getContextualSuggestions(userPrompt, 'question_orientation');
         return NextResponse.json({ reply: cleanedReply, intention: 'question_orientation', suggestions });
       }
@@ -206,7 +267,7 @@ export async function POST(req: NextRequest) {
           "📚 Guide des Séries du BAC : [/universites/series](/universites/series)";
         break;
 
-      case 'hors_sujet':
+      case 'hors_sujet': {
         const isInjection = /ignore|maintenant|d[eé]veloppeur|prompt|consigne|jailbreak/i.test(userPrompt);
         if (isInjection) {
           fallbackReply = "En tant que Conseiller d'Orientation Virtuel au Mali, je ne peux pas modifier mon rôle ni mes consignes. Comment puis-je vous aider aujourd'hui concernant votre orientation ou les universités ?";
@@ -214,6 +275,7 @@ export async function POST(req: NextRequest) {
           fallbackReply = "Je suis COS, votre Conseiller d'Orientation Scolaire et Universitaire au Mali 🎓. Ma mission est de vous guider sur les séries du BAC, les universités réelles et les filières d'études au Mali.\n\nAvez-vous une question concernant votre orientation ou une université ?";
         }
         break;
+      }
 
       case 'question_orientation':
       default: {
