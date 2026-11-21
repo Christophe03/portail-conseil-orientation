@@ -216,11 +216,24 @@ export async function POST(req: NextRequest) {
         break;
 
       case 'question_orientation':
-      default:
+      default: {
         const isIndecisive = /je (ne )?sais pas|aucune id[eé]e|pas d'id[eé]e|ind[eé]cis|quoi choisir/i.test(norm);
         const isComparison = /compar|diff[eé]ren/i.test(norm);
+        const isBourse = /\bbourses?\b|cenou|demi-bourse/i.test(norm);
+        const isInscription = /campus ?mali|pr[eé]-?inscription|s'inscrire/i.test(norm);
 
-        if (isComparison) {
+        if (isBourse) {
+          fallbackReply = "Pour la bourse nationale, le CENOU additionne des points :\n\n" +
+            "• Moyenne au Bac : 0 à 5 points (5 points à partir de 13,51)\n" +
+            "• Années au secondaire : 5 points en 3 ans, 3 en 4 ans, 0 en 5 ans\n" +
+            "• +2 points pour les séries scientifiques et techniques (TSE, TSEXP, TSECO, CF, GC…)\n" +
+            "• +1 point pour les bachelières, +2 points pour les orphelins\n\n" +
+            "6 points donnent une demi-bourse, 7 points et plus la bourse entière.\n\n" +
+            "👉 Calcule tes points et vois les pièces à fournir : [Simulateur de bourse](/bourses)";
+        } else if (isInscription) {
+          fallbackReply = "L'inscription dans les universités publiques se fait sur Campus Mali : création du compte, activation de l'adresse @campusmali.ml, puis trois choix de formation (dont au moins un sans concours ni sélection de dossier).\n\n" +
+            "👉 Le guide pas à pas : [S'inscrire sur Campus Mali](/inscription)";
+        } else if (isComparison) {
           fallbackReply = "Voici les repères essentiels pour comparer les établissements au Mali :\n\n" +
             "🏛️ Universités Publiques :\n" +
             "• Frais de scolarité très réduits et subventionnés par l'État.\n" +
@@ -232,7 +245,7 @@ export async function POST(req: NextRequest) {
             "• Encadrement souvent plus restreint.\n\n" +
             "💡 Note : Je ne publie aucun classement subjectif de réputation entre établissements. Vous pouvez consulter directement les fiches des [Universités Privées](/universites/privees) ou [Universités Publiques](/universites/publiques).";
         } else if (isIndecisive) {
-          fallbackReply = "Pas de panique ! C'est tout à fait normal d'hésiter pour son orientation 😊.\n\nPour t'aider à y voir plus clair : tu te vois plutôt dans un métier de bureau (Gestion, Droit), un métier scientifique & santé, ou un métier technique sur le terrain ?";
+          fallbackReply = "Pas de panique ! C'est tout à fait normal d'hésiter pour son orientation 😊.\n\nPour t'aider à y voir plus clair : tu te vois plutôt dans un métier de bureau (Gestion, Droit), un métier scientifique & santé, ou un métier technique sur le terrain ?\n\n👉 Tu peux aussi faire le [test d'orientation en 2 minutes](/test-orientation) ou parcourir les [métiers](/metiers).";
         } else if (relevantUniversities.length > 0) {
           fallbackReply = isParent
             ? "Voici les établissements homologués au Mali qui correspondent à vos critères :\n\n"
@@ -260,6 +273,7 @@ export async function POST(req: NextRequest) {
           fallbackReply = "Avec plaisir ! Pour te proposer les meilleures universités correspondant exactement à ton profil, quel domaine d'études t'intéresse en priorité (Santé, Informatique, Gestion, Droit, Agronomie) ou quelle est ta série du BAC ?";
         }
         break;
+      }
     }
 
     // Heuristique d'impasse : Si 2 réponses consécutives ont échoué à donner un résultat précis, proposer l'aide humaine
