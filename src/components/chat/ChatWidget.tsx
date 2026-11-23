@@ -46,8 +46,9 @@ const WELCOME_MESSAGE: ChatMessage = {
   suggestions: INITIAL_SUGGESTIONS
 };
 
-export function ChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+/** `defaultOpen` : ouvert dès le montage (chargé à la demande par ChatLauncher au premier clic). */
+export function ChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);

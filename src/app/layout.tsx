@@ -5,12 +5,10 @@ import '@/styles/globals.css';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { ChatWidget } from '@/components/chat/ChatWidget';
+import { DeferredWidgets } from '@/components/providers/DeferredWidgets';
 import { Analytics } from '@/components/analytics/Analytics';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { CookieBanner } from '@/components/ui/CookieBanner';
-import { CookiePreferences } from '@/components/ui/CookiePreferences';
 import { StructuredData } from '@/components/seo/StructuredData';
 // import { PerformanceOptimizer, CriticalResourcePreloader, CoreWebVitalsOptimizer } from '@/components/seo/PerformanceOptimizer';
 // import { PerformanceMonitor, ImagePerformanceMonitor, PerformanceMetricsDisplay } from '@/components/seo/PerformanceMonitor';
@@ -136,12 +134,11 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
-          <ChatWidget />
           <Analytics />
           <VercelAnalytics />
           <SpeedInsights />
-          <CookieBanner />
-          <CookiePreferences />
+          {/* COS (chargé au clic) et cookies (chargés quand le navigateur est libre) */}
+          <DeferredWidgets />
         </ThemeProvider>
       </body>
     </html>

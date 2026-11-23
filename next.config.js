@@ -129,34 +129,10 @@ const nextConfig = {
   // Configuration de la compression
   compress: true,
 
-  // Configuration du bundle analyzer
-  webpack: (config, { dev, isServer }) => {
-    // Optimisations pour la production
-    if (!dev && !isServer) {
-      config.optimization.splitChunks = {
-        chunks: 'all',
-        cacheGroups: {
-          default: {
-            minChunks: 2,
-            priority: -20,
-            reuseExistingChunk: true,
-          },
-          vendor: {
-            test: /[\\/]node_modules[\\/]/,
-            name: 'vendors',
-            priority: -10,
-            chunks: 'all',
-          },
-          common: {
-            name: 'common',
-            minChunks: 2,
-            priority: -5,
-            reuseExistingChunk: true,
-          },
-        },
-      };
-    }
-
+  // Pas de splitChunks personnalisé : l'ancien regroupait toutes les librairies dans un seul
+  // « vendors » (572 Ko) chargé par chaque page, ce qui bloquait le rendu 1 à 2 s sur mobile.
+  // Le découpage par défaut de Next ne charge que le code utilisé par la page.
+  webpack: (config, { isServer }) => {
     // Exclure les fonctions Firebase du build
     if (!isServer) {
       config.resolve.fallback = {
