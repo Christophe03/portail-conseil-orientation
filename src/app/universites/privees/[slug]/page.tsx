@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import data from '@/data/universites_privees.json';
-import { permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { legacySlugify, slugify } from '@/lib/utils';
 import { ShareButton } from '@/components/ui/ShareButton';
 import { BreadcrumbStructuredData, UniversityStructuredData } from '@/components/seo/StructuredData';
@@ -90,18 +90,7 @@ export default function PriveeDetailPage({ params }: { params: { slug: string } 
     const legacy = universites.find((other) => privateSlugWith(other, legacySlugify) === params.slug);
     if (legacy) permanentRedirect(`/universites/privees/${privateSlugWith(legacy, slugify)}`);
   }
-  if (!u) {
-    return (
-      <div className="min-h-screen bg-slate-50/70 dark:bg-[#0a192f] pt-28 pb-16 sm:pt-36">
-        <div className="container-custom max-w-3xl text-center">
-          <p className="text-slate-600 dark:text-slate-300">Université introuvable.</p>
-          <Link href="/universites/privees" className="mt-4 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#13508F] text-white text-xs sm:text-sm font-semibold hover:bg-[#0e3a6a] transition-all">
-            ← Retour à la liste des universités
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (!u) notFound(); // vrai 404 (et non une page « introuvable » servie en 200)
 
   const hasLogo = u.Logo && u.Logo.trim() !== '' && u.Logo.trim() !== '/logo_appbar.png';
   const logoSrc = u.Logo && u.Logo.trim() !== '' ? u.Logo : '/logo_appbar.png';

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import series from '@/data/series_mali.json';
-import { permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { facultyAnchor, legacySlugify, slugify } from '@/lib/utils';
 import { extractFees } from '@/lib/cos-data-matcher';
 import { BackLink } from '@/components/ui/BackLink';
@@ -82,18 +82,7 @@ export default function UniversiteFacultesPage({ params }: { params: { serie: st
     const legacy = serie.universite?.find((u) => legacySlugify(u.nom) === params.universite);
     if (legacy) permanentRedirect(`/universites/publiques/${params.serie}/${slugify(legacy.nom)}`);
   }
-  if (!serie || !univ) {
-    return (
-      <div className="min-h-screen bg-slate-50/70 dark:bg-[#0a192f] pt-28 pb-16 sm:pt-36">
-        <div className="container-custom max-w-4xl text-center">
-          <p className="text-slate-600 dark:text-slate-300">Université introuvable.</p>
-          <BackLink fallbackHref={`/universites/publiques/${params.serie}`} className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#13508F] text-white text-xs sm:text-sm font-semibold hover:bg-[#0e3a6a] transition-all">
-            ← Retour à la série
-          </BackLink>
-        </div>
-      </div>
-    );
-  }
+  if (!serie || !univ) notFound(); // vrai 404 (et non une page « introuvable » servie en 200)
 
   const faculties: Fac[] = Array.isArray(univ.fac) ? univ.fac : [];
   const totalLicences = faculties.reduce((acc, f) => acc + (f.licence?.length || 0), 0);

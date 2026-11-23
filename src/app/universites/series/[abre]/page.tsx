@@ -1,6 +1,7 @@
 import series from '@/data/series.json';
 import seriesMali from '@/data/series_mali.json';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { slugify } from '@/lib/utils';
 import { BackLink } from '@/components/ui/BackLink';
@@ -80,18 +81,7 @@ export function generateMetadata({ params }: { params: { abre: string } }): Meta
 
 export default function SerieDetailPage({ params }: { params: { abre: string } }) {
   const s = getSerie(params.abre);
-  if (!s) {
-    return (
-      <div className="min-h-screen bg-slate-50/70 dark:bg-[#0a192f] pt-28 pb-16 sm:pt-36">
-        <div className="container-custom max-w-3xl text-center">
-          <p className="text-slate-600 dark:text-slate-300">Série introuvable.</p>
-          <BackLink fallbackHref="/universites/series" className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#13508F] text-white text-xs sm:text-sm font-semibold hover:bg-[#0e3a6a] transition-all">
-            ← Retour aux séries
-          </BackLink>
-        </div>
-      </div>
-    );
-  }
+  if (!s) notFound(); // vrai 404 (et non une page « introuvable » servie en 200)
 
   const directAnswer = `Pour la série ${s.abre} (${s.nom}) au Mali, plusieurs universités publiques d'État et établissements privés proposent des filières adaptées. Consultez ci-dessous les caractéristiques essentielles, les atouts de cette formation et les orientations post-bac recommandées.`;
 
