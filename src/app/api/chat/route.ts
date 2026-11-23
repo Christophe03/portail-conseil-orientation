@@ -4,6 +4,7 @@ import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { COS_SYSTEM_PROMPT } from '@/lib/cos-system-prompt';
 import { COS_KNOWLEDGE } from '@/lib/cos-knowledge';
 import { sanitizeInternalLinks } from '@/lib/cos-links';
+import { checkRateLimit, clientIp } from '@/lib/rate-limit';
 import { findRelevantUniversities, formatGroundingContext, normalizeUserQuery } from '@/lib/cos-data-matcher';
 
 export const runtime = 'nodejs';
@@ -103,8 +104,56 @@ function classifyLocalIntent(
   return 'question_orientation';
 }
 
+/** Sites autorisés à appeler l'API depuis un navigateur (production, préversions Vercel, local). */
+function isAllowedOrigin(origin: string | null): boolean {
+  if (!origin) return true; // pas d'en-tête Origin (outil serveur) : seul le limiteur s'applique
+  try {
+    const host = new URL(origin).hostname;
+    return (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host.endsWith('conseil-orientation-mali.com') ||
+      host.endsWith('.vercel.app')
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Limites par adresse IP (au-delà du limiteur du navigateur, contournable) : protège le quota
+ * et la facture Gemini contre un script qui enverrait des milliers de requêtes.
+ */
+const PER_IP_WINDOWS = [
+  { limit: 8, ms: 60_000 }, // 8 messages par minute
+  { limit: 60, ms: 24 * 60 * 60_000 }, // 60 messages par jour
+];
+/** Plafond global par instance serveur, contre une rafale venant de nombreuses IP. */
+const GLOBAL_WINDOW = [{ limit: 120, ms: 60_000 }];
+
 export async function POST(req: NextRequest) {
   try {
+    if (!isAllowedOrigin(req.headers.get('origin'))) {
+      return NextResponse.json({ error: 'Origine non autorisée.' }, { status: 403 });
+    }
+
+    const ip = clientIp(req.headers);
+    const perIp = checkRateLimit(`ip:${ip}`, PER_IP_WINDOWS);
+    const global = perIp.ok ? checkRateLimit('global', GLOBAL_WINDOW) : perIp;
+    if (!perIp.ok || !global.ok) {
+      const retryAfterSec = !perIp.ok ? perIp.retryAfterSec : !global.ok ? global.retryAfterSec : 60;
+      const minutes = Math.ceil(retryAfterSec / 60);
+      return NextResponse.json(
+        {
+          error:
+            retryAfterSec > 3600
+              ? 'Vous avez atteint la limite de messages pour aujourd’hui. Revenez demain, ou contactez l’équipe depuis la page Aide.'
+              : `Trop de messages en peu de temps. Réessayez dans ${minutes} minute${minutes > 1 ? 's' : ''}.`,
+        },
+        { status: 429, headers: { 'Retry-After': String(retryAfterSec) } }
+      );
+    }
+
     const apiKey = process.env.GEMINI_API_KEY;
 
     const body = await req.json();
