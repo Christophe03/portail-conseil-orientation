@@ -59,7 +59,7 @@ export async function GET() {
     .map((s) => `- [${s.abre}${s.nom ? ` — ${s.nom}` : ''}](${SITE_URL}/universites/series/${slugify(s.abre || '')})`);
 
   const metierEntries = METIERS.map(
-    (m) => `- [${m.title}](${SITE_URL}/metiers/${m.slug})`
+    (m) => `- [${m.nom}](${SITE_URL}/metiers/${m.slug})`
   );
 
   const content = `# Conseil d'Orientation Mali
