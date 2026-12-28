@@ -316,3 +316,42 @@ export function ProgramStructuredData({
     />
   );
 }
+
+/**
+ * Schema.org HowTo pour les guides étape par étape (Campus Mali, MONCENOU)
+ * Très utilisé par les moteurs génératifs (AI Overviews, Perplexity, ChatGPT).
+ */
+export function HowToStructuredData({
+  name,
+  description,
+  steps,
+  url,
+}: {
+  name: string;
+  description: string;
+  steps: Array<{ name: string; text: string }>;
+  url: string;
+}) {
+  const howToData = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    description,
+    url: url.startsWith('http') ? url : `${SITE_URL}${url}`,
+    step: steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(howToData),
+      }}
+    />
+  );
+}

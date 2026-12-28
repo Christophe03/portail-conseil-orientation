@@ -1,2 +1,1 @@
-// TODO: remplacer par une adresse @conseil-orientation-mali.com une fois configurée
-export const CONTACT_EMAIL = 'conseilorientationinfo@gmail.com';
+export const CONTACT_EMAIL = 'info@conseil-orientation-mali.com';

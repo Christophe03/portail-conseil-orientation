@@ -28,7 +28,7 @@ export function ContactForm() {
       `Nom: ${formData.name}\nEmail: ${formData.email}\nSujet: ${formData.subject}\n\nMessage:\n${formData.message}`
     );
 
-    window.location.href = `mailto:conseilorientationinfo@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@conseil-orientation-mali.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -69,8 +69,8 @@ export function ContactForm() {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-0.5">Email direct</h4>
-                  <a href="mailto:conseilorientationinfo@gmail.com" className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-[#13508F] dark:hover:text-[#3B9DF8] transition-colors block">
-                    conseilorientationinfo@gmail.com
+                  <a href="mailto:info@conseil-orientation-mali.com" className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-[#13508F] dark:hover:text-[#3B9DF8] transition-colors block">
+                    info@conseil-orientation-mali.com
                   </a>
                   <a href="mailto:goldeninnovationtech@gmail.com" className="text-xs text-slate-500 hover:text-[#13508F] dark:hover:text-[#3B9DF8] transition-colors block mt-0.5">
                     goldeninnovationtech@gmail.com

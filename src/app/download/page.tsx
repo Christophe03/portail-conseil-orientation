@@ -4,8 +4,21 @@ import { HeroDownload } from '@/components/sections/HeroDownload';
 import { InstallationGuide } from '@/components/sections/InstallationGuide';
 import { SystemRequirements } from '@/components/sections/SystemRequirements';
 
-import { BreadcrumbStructuredData, StructuredData } from '@/components/seo/StructuredData';
+import { BreadcrumbStructuredData, FAQStructuredData, StructuredData } from '@/components/seo/StructuredData';
 import { DEFAULT_OG_IMAGE } from '@/lib/og-default';
+
+const DOWNLOAD_FAQS = [
+  {
+    question: "L'application Conseil d'Orientation Mali est-elle gratuite et fiable ?",
+    answer:
+      "Oui, l'application Android Conseil d'Orientation Mali est 100 % gratuite, éditée par Golden Innovation Tech au Mali et utilisée par plus de 50 000 élèves et étudiants. Elle regroupe les universités publiques, plus de 190 écoles privées agréées et le simulateur de bourse CENOU.",
+  },
+  {
+    question: "L'application fonctionne-t-elle sans connexion internet ?",
+    answer:
+      "Oui, la consultation des séries du Bac, des universités publiques et privées et du barème de bourse est accessible hors ligne une fois l'application installée sur Android 6.0 ou supérieur.",
+  },
+];
 
 export const metadata: Metadata = {
   title: 'Application Android gratuite (APK)',
@@ -38,7 +51,7 @@ export const metadata: Metadata = {
 
 export default function DownloadPage() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <BreadcrumbStructuredData
         items={[
           { name: 'Accueil', item: '/' },
@@ -46,10 +59,11 @@ export default function DownloadPage() {
         ]}
       />
       <StructuredData type="mobileApplication" />
+      <FAQStructuredData faqs={DOWNLOAD_FAQS} />
       <HeroDownload />
       <DownloadSection />
       <SystemRequirements />
       <InstallationGuide />
-    </main>
+    </div>
   );
 }

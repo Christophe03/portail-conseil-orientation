@@ -138,7 +138,7 @@ export function OrientationQuiz() {
         <div>
           <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">Quelle est ta série ?</h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Pour te proposer les formations auxquelles tu as accès.</p>
-          <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div className="mt-4 grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-2">
             {[{ value: '', label: 'Pas encore de série' }, ...SERIES_OPTIONS].map((s) => (
               <button
                 key={s.value || 'none'}

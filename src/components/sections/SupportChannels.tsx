@@ -23,9 +23,9 @@ const supportChannels = [
     icon: EnvelopeIcon,
     title: 'Support par Email',
     description: 'Pour les demandes institutionnelles, partenariats de lycées ou questions détaillées.',
-    contact: 'conseilorientationinfo@gmail.com',
+    contact: 'info@conseil-orientation-mali.com',
     badge: 'Réponse sous 24h',
-    href: 'mailto:conseilorientationinfo@gmail.com?subject=Support%20Conseil%20d%27Orientation',
+    href: 'mailto:info@conseil-orientation-mali.com?subject=Support%20Conseil%20d%27Orientation',
     cta: 'Envoyer un courriel'
   },
   {

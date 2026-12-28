@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { ArrowTopRightOnSquareIcon, DocumentTextIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { BourseSimulator } from '@/components/bourse/BourseSimulator';
 import { BaremeBourse } from '@/components/bourse/BaremeBourse';
-import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
+import { BreadcrumbStructuredData, FAQStructuredData, HowToStructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
   title: 'Bourse CENOU : barème et simulateur',
@@ -41,10 +41,35 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+const BOURSE_FAQS = [
+  {
+    question: 'Combien de points faut-il pour obtenir la bourse nationale CENOU au Mali ?',
+    answer:
+      "Selon le barème CENOU pour les nouveaux bacheliers maliens : moins de 6 points ne donne pas droit à la bourse à l'entrée, exactement 6 points donne droit à une demi-bourse, et plus de 6 points donne droit à une bourse entière. Des bonus s'appliquent pour les bachelières (+1 point) et les orphelins (+2 points).",
+  },
+  {
+    question: 'Quelles sont les pièces à fournir pour demander la bourse sur MONCENOU ?',
+    answer:
+      "Les pièces demandées sont : la fiche de demande de bourse, un extrait d'acte de naissance (ou jugement supplétif), un certificat de nationalité, le relevé de notes du baccalauréat, et un certificat de décès du parent défunt le cas échéant. Le numéro matricule national est obligatoire sous peine de rejet.",
+  },
+  {
+    question: 'Comment faire sa demande de bourse CENOU au Mali ?',
+    answer:
+      "Téléchargez l'application MONCENOU sur le Play Store, créez un compte, payez les frais de contribution aux œuvres universitaires via SAMA Money, chargez vos pièces justificatives puis récupérez votre récépissé une fois la demande validée par le CENOU.",
+  },
+];
+
 export default function BoursesPage() {
   return (
     <div className="min-h-screen bg-slate-50/70 dark:bg-[#0a192f] pt-24 pb-16 sm:pt-32 sm:pb-24">
       <BreadcrumbStructuredData items={[{ name: 'Accueil', item: '/' }, { name: 'Bourses', item: '/bourses' }]} />
+      <FAQStructuredData faqs={BOURSE_FAQS} />
+      <HowToStructuredData
+        name="Comment demander la bourse nationale CENOU au Mali sur MONCENOU"
+        description="Étapes officielles pour déposer une demande de bourse universitaire au Mali via l'application MONCENOU."
+        url="/bourses"
+        steps={ETAPES.map((text, idx) => ({ name: `Étape ${idx + 1}`, text }))}
+      />
       <div className="container-custom max-w-4xl space-y-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-wider text-[#3B9DF8] mb-2">Bourse nationale · CENOU</p>

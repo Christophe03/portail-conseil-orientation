@@ -927,11 +927,11 @@
             "li": true,
             "nom": "Institut Universitaire de Gestion",
             "abre": "IUG",
-            "condition": "Accès : néo-bacheliers de moins de 26 ans, sur concours.",
-            "frais": "Tarifs pour les néo-bacheliers de moins de 26 ans: Frais d'inscription cinq mille (5 000) Fcfa - Frais de remise de la carte d'étudiant: mille (1 000) Fcfa.",
+            "condition": "Formation du jour : néo-bacheliers de moins de 26 ans, sur concours (épreuves : Mathématiques et Français pour LPro CGE et LPro STC). Cours du soir (régime payant, sans limite d'âge) : ouverts aux travailleurs, anciens bacheliers et titulaires d'un BT2 (ou équivalent), sur étude de dossier (et test/entretien selon le niveau d'entrée, 1re année ou passerelle L3). Inscription directe à la scolarité de l'IUG à Badalabougou (septembre–octobre).",
+            "frais": "Formation du jour (néo-bacheliers < 26 ans) : frais d'inscription 5 000 FCFA + carte d'étudiant 1 000 FCFA. Cours du soir : environ 360 000 à 420 000 FCFA/an selon la filière et le niveau (payable en plusieurs tranches).",
             "licence": [
               {
-                "nom": "Licence professionnelle Création et Gestion d'Entreprise",
+                "nom": "Licence Professionnelle Création et Gestion d'Entreprise (LPro CGE) — Options : Finances-Comptabilité (FC), Gestion des Entreprises et des Administrations (GEA), Gestion Logistique et Transport (GLT), Informatique de Gestion (IG)",
                 "debouche": [
                   "Entrepreneur indépendant",
                   "Consultant PME",
@@ -956,7 +956,7 @@
                 ]
               },
               {
-                "nom": "Licence professionnelle Sciences et Techniques Commerciales",
+                "nom": "Licence Professionnelle Sciences et Techniques Commerciales (LPro STC) — Options : Commerce International (CI), Techniques de Commercialisation (TC)",
                 "debouche": [
                   "Responsable commercial",
                   "Chargé marketing",
@@ -1328,11 +1328,11 @@
             "li": true,
             "nom": "Institut Universitaire de Gestion",
             "abre": "IUG",
-            "condition": "Pour les néo-bacheliers de moins de 26 ans : sur concours",
-            "frais": "Frais d’inscription : cinq mille (5000) FCFA ; Frais de remise de la carte d’étudiant : mille (1 000) FCFA",
+            "condition": "Formation du jour : néo-bacheliers de moins de 26 ans, sur concours (épreuves : Français et Anglais pour LPro OGO). Cours du soir (régime payant, sans limite d'âge) : ouverts aux travailleurs, anciens bacheliers et titulaires d'un BT2 (ou équivalent), sur étude de dossier (et test/entretien selon le niveau d'entrée, 1re année ou passerelle L3). Inscription directe à la scolarité de l'IUG à Badalabougou (septembre–octobre).",
+            "frais": "Formation du jour (néo-bacheliers < 26 ans) : frais d'inscription 5 000 FCFA + carte d'étudiant 1 000 FCFA. Cours du soir : environ 360 000 à 420 000 FCFA/an selon la filière et le niveau (payable en plusieurs tranches).",
             "licence": [
               {
-                "nom": "Licence Professionnelle en Organisation et Gestion des Organisations",
+                "nom": "Licence Professionnelle Organisation et Gestion des Organisations (LPro OGO) — Options : Assistant de Gestion (AG), Gestion des Ressources Humaines (GRH), Hôtellerie et Tourisme (Parcours Hôtellerie & Parcours Tourisme)",
                 "debouche": [
                   "Gestionnaire organisation",
                   "Consultant management",
@@ -2278,11 +2278,11 @@
             "li": true,
             "nom": "Institut Universitaire de Gestion",
             "abre": "IUG",
-            "condition": "Accès : néo-bacheliers de moins de 26 ans, sur concours.",
-            "frais": "Tarifs pour les néo-bacheliers de moins de 26 ans: Frais d'inscription cinq mille (5 000) Fcfa - Frais de remise de la carte d'étudiant: mille (1 000) Fcfa.",
+            "condition": "Formation du jour : néo-bacheliers de moins de 26 ans, sur concours (épreuves : Mathématiques et Français pour LPro CGE et LPro STC). Cours du soir (régime payant, sans limite d'âge) : ouverts aux travailleurs, anciens bacheliers et titulaires d'un BT2 (ou équivalent), sur étude de dossier (et test/entretien selon le niveau d'entrée, 1re année ou passerelle L3). Inscription directe à la scolarité de l'IUG à Badalabougou (septembre–octobre).",
+            "frais": "Formation du jour (néo-bacheliers < 26 ans) : frais d'inscription 5 000 FCFA + carte d'étudiant 1 000 FCFA. Cours du soir : environ 360 000 à 420 000 FCFA/an selon la filière et le niveau (payable en plusieurs tranches).",
             "licence": [
               {
-                "nom": "Licence professionnelle Création et Gestion d'Entreprise",
+                "nom": "Licence Professionnelle Création et Gestion d'Entreprise (LPro CGE) — Options : Finances-Comptabilité (FC), Gestion des Entreprises et des Administrations (GEA), Gestion Logistique et Transport (GLT), Informatique de Gestion (IG)",
                 "debouche": [
                   "Entrepreneur indépendant",
                   "Consultant PME",
@@ -2307,7 +2307,7 @@
                 ]
               },
               {
-                "nom": "Licence professionnelle Sciences et Techniques Commerciales",
+                "nom": "Licence Professionnelle Sciences et Techniques Commerciales (LPro STC) — Options : Commerce International (CI), Techniques de Commercialisation (TC)",
                 "debouche": [
                   "Responsable commercial",
                   "Chargé marketing",
@@ -3059,11 +3059,11 @@
             "li": true,
             "nom": "Institut Universitaire de Gestion",
             "abre": "IUG",
-            "condition": "Accès : néo-bacheliers de moins de 26 ans, sur concours.",
-            "frais": "Tarifs pour les néo-bacheliers de moins de 26 ans: Frais d'inscription cinq mille (5 000) Fcfa - Frais de remise de la carte d'étudiant: mille (1 000) Fcfa.",
+            "condition": "Formation du jour : néo-bacheliers de moins de 26 ans, sur concours (épreuves : Mathématiques et Français pour LPro CGE et LPro STC). Cours du soir (régime payant, sans limite d'âge) : ouverts aux travailleurs, anciens bacheliers et titulaires d'un BT2 (ou équivalent), sur étude de dossier (et test/entretien selon le niveau d'entrée, 1re année ou passerelle L3). Inscription directe à la scolarité de l'IUG à Badalabougou (septembre–octobre).",
+            "frais": "Formation du jour (néo-bacheliers < 26 ans) : frais d'inscription 5 000 FCFA + carte d'étudiant 1 000 FCFA. Cours du soir : environ 360 000 à 420 000 FCFA/an selon la filière et le niveau (payable en plusieurs tranches).",
             "licence": [
               {
-                "nom": "Licence professionnelle Création et Gestion d'Entreprise",
+                "nom": "Licence Professionnelle Création et Gestion d'Entreprise (LPro CGE) — Options : Finances-Comptabilité (FC), Gestion des Entreprises et des Administrations (GEA), Gestion Logistique et Transport (GLT), Informatique de Gestion (IG)",
                 "debouche": [
                   "Entrepreneur indépendant",
                   "Consultant PME",
@@ -3088,7 +3088,7 @@
                 ]
               },
               {
-                "nom": "Licence professionnelle Sciences et Techniques Commerciales",
+                "nom": "Licence Professionnelle Sciences et Techniques Commerciales (LPro STC) — Options : Commerce International (CI), Techniques de Commercialisation (TC)",
                 "debouche": [
                   "Responsable commercial",
                   "Chargé marketing",

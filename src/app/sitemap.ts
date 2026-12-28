@@ -68,6 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     staticEntry('/inscription', 0.9),
     staticEntry('/test-orientation', 0.8),
     staticEntry('/metiers', 0.85),
+    staticEntry('/systeme-lmd', 0.9),
   ];
 
   const metierRoutes = METIERS.map((m) => staticEntry(`/metiers/${m.slug}`, 0.75, 'monthly'));

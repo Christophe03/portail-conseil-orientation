@@ -214,7 +214,7 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
                       i === active ? 'bg-[#13508F]/10 dark:bg-[#3B9DF8]/15' : ''
                     }`}
                   >
-                    <span className="mt-0.5 w-24 flex-shrink-0 text-[11px] font-bold uppercase tracking-wide text-[#3B9DF8]">
+                    <span className="mt-0.5 w-24 flex-shrink-0 text-[11px] font-bold uppercase tracking-wide text-logo-deep dark:text-logo-sky">
                       {KIND_LABEL[r.k]}
                     </span>
                     <span className="min-w-0">

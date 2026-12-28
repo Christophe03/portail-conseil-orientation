@@ -14,6 +14,20 @@ import { findFormations } from '@/lib/orientation';
 import { CITY_OPTIONS, DOMAIN_OPTIONS, SERIES_OPTIONS, domainOption, serieLabel } from '@/lib/orientation-options';
 import { OrientationForm } from '@/components/orientation/OrientationForm';
 import { TrackOnView } from '@/components/analytics/TrackOnView';
+import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/seo/StructuredData';
+
+const ORIENTATION_FAQS = [
+  {
+    question: 'Comment choisir sa formation après le Bac au Mali ?',
+    answer:
+      "Sélectionnez votre série du Baccalauréat (TSE, TSExp, TSECO, TSS, TLL, TAL, etc.) et le domaine qui vous attire sur Conseil d'Orientation Mali. Vous obtenez immédiatement la liste des universités publiques (avec conditions d'accès et frais d'État) et des écoles privées agréées correspondantes.",
+  },
+  {
+    question: 'Quelle est la différence entre université publique et école privée au Mali ?',
+    answer:
+      "Les universités publiques maliennes (USTTB, USJPB, USSGB, ULSHB, etc.) sont accessibles via Campus Mali avec des frais d'inscription fixés par l'État et ouvrent droit à la bourse CENOU selon le barème. Les écoles et instituts privés agréés proposent des inscriptions directes avec des frais de scolarité propres à chaque établissement.",
+  },
+];
 
 export const metadata: Metadata = {
   title: 'Trouver ma formation après le Bac',
@@ -49,6 +63,13 @@ export default function OrientationPage({ searchParams }: { searchParams: Search
 
   return (
     <div className="min-h-screen bg-slate-50/70 dark:bg-[#0a192f] pt-24 pb-16 sm:pt-32 sm:pb-24">
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Accueil', item: '/' },
+          { name: 'Trouver ma formation', item: '/orientation' },
+        ]}
+      />
+      <FAQStructuredData faqs={ORIENTATION_FAQS} />
       <div className="container-custom max-w-5xl">
         <header className="mb-6 sm:mb-8">
           <p className="text-xs font-bold uppercase tracking-wider text-[#3B9DF8] mb-2">Orientation post-bac</p>

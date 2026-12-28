@@ -83,7 +83,7 @@ export function CookieBanner() {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 80, opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#071324]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-2xl"
+        className="fixed bottom-0 left-0 right-0 z-[60] bg-white/95 dark:bg-[#071324]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-2xl"
       >
         <div className="container-custom py-5">
           {!showPreferences ? (

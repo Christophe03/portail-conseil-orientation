@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     question: "Comment contacter l'équipe pour une assistance personnalisée ?",
-    answer: "Vous pouvez nous joindre instantanément sur WhatsApp au +223 92 72 25 64 ou par téléphone au +223 96 85 52 82. Vous pouvez également nous écrire par email à conseilorientationinfo@gmail.com ou remplir le formulaire ci-dessous."
+    answer: "Vous pouvez nous joindre instantanément sur WhatsApp au +223 92 72 25 64 ou par téléphone au +223 96 85 52 82. Vous pouvez également nous écrire par email à info@conseil-orientation-mali.com ou remplir le formulaire ci-dessous."
   }
 ];
 

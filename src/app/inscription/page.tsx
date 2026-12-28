@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowTopRightOnSquareIcon, CalendarDaysIcon, LightBulbIcon } from '@heroicons/react/24/outline';
-import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
+import { BreadcrumbStructuredData, FAQStructuredData, HowToStructuredData } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
   title: 'Inscription Campus Mali pas à pas',
@@ -47,10 +47,30 @@ const ETAPES = [
   },
 ];
 
+const INSCRIPTION_FAQS = [
+  {
+    question: 'Comment s’inscrire sur Campus Mali après le Bac ?',
+    answer:
+      "Allez sur campusmali.ml, cliquez sur « Préinscription en ligne », créez un compte « Bachelier de l'année en cours », activez votre adresse @campusmali.ml via Gmail avec le mot de passe provisoire, puis reconnectez-vous pour formuler vos trois choix de formation et envoyer le dossier.",
+  },
+  {
+    question: 'Combien de choix de formation peut-on faire sur Campus Mali ?',
+    answer:
+      "Chaque nouveau bachelier peut formuler trois choix de formation sur Campus Mali. Il est fortement conseillé d'inclure au moins une formation non sélective (sans concours ni sélection de dossier) parmi ces trois choix.",
+  },
+];
+
 export default function InscriptionPage() {
   return (
     <div className="min-h-screen bg-slate-50/70 dark:bg-[#0a192f] pt-24 pb-16 sm:pt-32 sm:pb-24">
       <BreadcrumbStructuredData items={[{ name: 'Accueil', item: '/' }, { name: 'Inscription Campus Mali', item: '/inscription' }]} />
+      <FAQStructuredData faqs={INSCRIPTION_FAQS} />
+      <HowToStructuredData
+        name="Comment s'inscrire sur Campus Mali après le Bac"
+        description="Guide complet en 4 étapes pour créer son compte Campus Mali, activer son adresse @campusmali.ml et valider ses trois choix de formation."
+        url="/inscription"
+        steps={ETAPES.map((e) => ({ name: e.title, text: e.items.join(' ') }))}
+      />
       <div className="container-custom max-w-3xl space-y-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-wider text-[#3B9DF8] mb-2">Après le Bac</p>

@@ -2,7 +2,20 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import series from '@/data/series.json';
 import { slugify } from '@/lib/utils';
-import { BreadcrumbStructuredData } from '@/components/seo/StructuredData';
+import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/seo/StructuredData';
+
+const SERIES_FAQS = [
+  {
+    question: 'Quelles sont les principales séries du Baccalauréat au Mali ?',
+    answer:
+      'Le Baccalauréat malien comprend notamment les séries scientifiques et techniques (TSE, TSExp, TGC, TGM, TGE, TCF, TCO), économiques et sociales (TSECO, TSS) et littéraires et artistiques (TLL, TAL).',
+  },
+  {
+    question: 'Où étudier après le Bac selon sa série au Mali ?',
+    answer:
+      'Chaque série ouvre des facultés publiques et licences dédiées : par exemple TSE et TSExp vers la médecine, la pharmacie, les sciences et le génie ; TSECO vers les sciences économiques et la gestion ; TSS et TLL vers le droit, les lettres, les sciences humaines et la communication.',
+  },
+];
 import {
   BookOpenIcon,
   PaintBrushIcon,
@@ -62,7 +75,7 @@ export const metadata: Metadata = {
 };
 
 export default function SeriesListPage() {
-  const items = data.sort((a, b) => a.abre.localeCompare(b.abre));
+  const items = [...data].sort((a, b) => a.abre.localeCompare(b.abre));
 
   const renderIcon = (icon?: string) => {
     const cls = 'h-5 w-5';
@@ -106,9 +119,10 @@ export default function SeriesListPage() {
           { name: 'Séries du Bac', item: '/universites/series' },
         ]}
       />
+      <FAQStructuredData faqs={SERIES_FAQS} />
       <div className="container-custom">
         {/* Breadcrumb */}
-        <nav className="mb-6 flex items-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <nav aria-label="Fil d'Ariane" className="mb-6 flex items-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <Link href="/" className="hover:text-[#13508F] dark:hover:text-[#3B9DF8]">Accueil</Link>
           <span className="mx-2">/</span>
           <Link href="/universites" className="hover:text-[#13508F] dark:hover:text-[#3B9DF8]">Universités</Link>

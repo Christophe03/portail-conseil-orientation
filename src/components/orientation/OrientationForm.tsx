@@ -66,12 +66,17 @@ export function OrientationForm({ serie, domaine, ville, showCity = false, varia
 
         <button
           type="submit"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#13508F] px-5 text-sm font-bold text-white shadow-sm hover:bg-[#0e3a6a] dark:bg-[#3B9DF8] dark:hover:bg-[#2589ec] transition-colors whitespace-nowrap"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-logo-deep px-5 text-sm font-bold text-white shadow-sm hover:bg-logo-deepHover dark:bg-logo-sky dark:hover:bg-logo-skyHover transition-colors whitespace-nowrap"
         >
           <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
           Voir mes formations
         </button>
       </div>
+      {isHero && (
+        <p className="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
+          Sélectionnez au moins votre série ou un domaine pour afficher les établissements correspondants.
+        </p>
+      )}
     </form>
   );
 }

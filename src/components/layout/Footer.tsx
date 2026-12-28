@@ -18,25 +18,25 @@ import {
 
 const footerNav = {
   orientation: [
+    { name: 'Trouver ma formation', href: '/orientation' },
     { name: 'Universités Publiques', href: '/universites/publiques' },
     { name: 'Universités Privées', href: '/universites/privees' },
     { name: 'Séries du Baccalauréat', href: '/universites/series' },
-    { name: 'Catalogue Général', href: '/universites' },
-    { name: 'Simulateur de Séries', href: '/universites/series' },
+    { name: 'Métiers & Débouchés', href: '/metiers' },
   ],
   application: [
+    { name: 'Simulateur de Bourse (CENOU)', href: '/bourses' },
+    { name: 'Test d\'Orientation', href: '/test-orientation' },
+    { name: 'Inscription Campus Mali', href: '/inscription' },
     { name: 'Télécharger l\'APK Android', href: '/download' },
-    { name: 'Guide d\'installation', href: '/download#installation' },
     { name: 'Fonctionnalités Clés', href: '/features' },
-    { name: 'Compatibilité & Prérequis', href: '/download#requirements' },
-    { name: 'Formules & Accès Gratuit', href: '/features#formules' },
   ],
   ressources: [
+    { name: 'Comprendre le Système LMD', href: '/systeme-lmd' },
     { name: 'Centre de Documentation', href: '/docs' },
     { name: 'Guide de Démarrage', href: '/docs#first-steps' },
     { name: 'Foire aux Questions (FAQ)', href: '/support#faq' },
     { name: 'Dépannage & Problèmes', href: '/support#common-issues' },
-    { name: 'Référentiel Données & API', href: '/docs#api' },
   ],
   aPropos: [
     { name: 'Notre Mission & Histoire', href: '/about' },
@@ -180,8 +180,8 @@ export function Footer() {
 
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/5">
                 <EnvelopeIcon className="h-4 w-4 text-[#3B9DF8] flex-shrink-0" />
-                <a href="mailto:conseilorientationinfo@gmail.com" className="hover:text-white transition-colors truncate">
-                  conseilorientationinfo@gmail.com
+                <a href="mailto:info@conseil-orientation-mali.com" className="hover:text-white transition-colors truncate">
+                  info@conseil-orientation-mali.com
                 </a>
               </div>
 

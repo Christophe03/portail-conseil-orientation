@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <BreadcrumbStructuredData
         items={[
           { name: 'Accueil', item: '/' },
@@ -57,6 +57,6 @@ export default function AboutPage() {
       <StorySection />
       <AppShowcase variant="compact" />
       <ValuesSection />
-    </main>
+    </div>
   );
 }

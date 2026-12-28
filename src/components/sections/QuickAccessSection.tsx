@@ -94,6 +94,20 @@ export function QuickAccessSection() {
             </Link>
           ))}
         </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#112240] px-4 py-3.5 text-sm">
+          <p className="text-slate-700 dark:text-slate-200">
+            <strong className="text-slate-900 dark:text-white">Nouveau à l’université ?</strong> Comprenez le{' '}
+            <strong>Système LMD</strong> (Licence classique vs Pro, Master, Doctorat, UE, modules et crédits).
+          </p>
+          <Link
+            href="/systeme-lmd"
+            className="inline-flex items-center gap-1.5 font-bold text-logo-deep dark:text-logo-sky hover:underline whitespace-nowrap"
+          >
+            Lire le guide LMD
+            <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

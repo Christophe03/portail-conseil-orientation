@@ -319,8 +319,8 @@ export function PrivacyPageContent() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
               <div className="flex items-center justify-center space-x-3 p-4 bg-white/80 dark:bg-neutral-800/80 backdrop-blur-sm rounded-xl border border-neutral-200 dark:border-neutral-700">
                 <EnvelopeIcon className="h-6 w-6 text-primary-600" />
-                <a href="mailto:conseilorientationinfo@gmail.com" className="text-neutral-700 dark:text-neutral-300 hover:text-primary-600 transition-colors">
-                  conseilorientationinfo@gmail.com
+                <a href="mailto:info@conseil-orientation-mali.com" className="text-neutral-700 dark:text-neutral-300 hover:text-primary-600 transition-colors">
+                  info@conseil-orientation-mali.com
                 </a>
               </div>
               <div className="flex items-center justify-center space-x-3 p-4 bg-white/80 dark:bg-neutral-800/80 backdrop-blur-sm rounded-xl border border-neutral-200 dark:border-neutral-700">

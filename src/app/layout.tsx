@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Inter, Poppins } from 'next/font/google';
 import '@/styles/globals.css';
@@ -23,10 +23,17 @@ const inter = Inter({
 
 const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  weight: ['400', '600', '700', '800'],
   variable: '--font-poppins',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#13508F' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a192f' },
+  ],
+};
 
 export const metadata: Metadata = {
   title: {
@@ -100,20 +107,12 @@ export default function RootLayout({
         {/* Icônes et manifeste : déclarés dans `metadata` (les anciens liens vers apple-touch-icon.png,
             favicon-16/32 et browserconfig.xml pointaient vers des fichiers inexistants). */}
         <link rel="llms-txt" href="/llms.txt" />
-        <meta name="theme-color" content="#13508F" />
         
         {/* SEO Meta Tags */}
         <meta name="geo.region" content="ML" />
         <meta name="geo.placename" content="Mali" />
         <meta name="geo.position" content="17.570692;-3.996166" />
         <meta name="ICBM" content="17.570692, -3.996166" />
-        <meta name="language" content="fr" />
-        <meta name="revisit-after" content="7 days" />
-        <meta name="rating" content="general" />
-        <meta name="distribution" content="global" />
-        <meta name="target" content="all" />
-        <meta name="HandheldFriendly" content="True" />
-        <meta name="MobileOptimized" content="320" />
         
         {/* Structured Data */}
         <StructuredData type="organization" />
@@ -130,8 +129,14 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <div className="flex min-h-screen flex-col">
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-logo-deep focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-logo-sky"
+            >
+              Aller au contenu principal
+            </a>
             <Header />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
             <Footer />
           </div>
           <Analytics />

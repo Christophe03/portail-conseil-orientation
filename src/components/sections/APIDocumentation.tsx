@@ -84,7 +84,7 @@ export function APIDocumentation() {
             Vous souhaitez intégrer ces données dans votre projet ?
           </span>
           <a
-            href="mailto:conseilorientationinfo@gmail.com?subject=Demande%20acces%20donnees%20education"
+            href="mailto:info@conseil-orientation-mali.com?subject=Demande%20acces%20donnees%20education"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#13508F] hover:bg-[#0e3a6a] text-white text-xs sm:text-sm font-semibold transition-colors duration-200"
           >
             <EnvelopeIcon className="w-4 h-4" />
