@@ -1,7 +1,7 @@
 import React from 'react';
 import { APP_DOWNLOAD_URL } from '@/lib/app-links';
 import { APP_FACTS } from '@/lib/app-facts';
-import { CONTACT_EMAIL } from '@/lib/contact';
+import { CONTACT_EMAIL, WHATSAPP_CHANNEL_URL } from '@/lib/contact';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.conseil-orientation-mali.com';
 
@@ -64,6 +64,7 @@ export function StructuredData({ type = 'website', data }: StructuredDataProps) 
     sameAs: [
       'https://facebook.com/conseilorientation',
       'https://www.linkedin.com/company/conseil-d-orientation-mali/',
+      WHATSAPP_CHANNEL_URL,
     ],
     areaServed: {
       '@type': 'Country',

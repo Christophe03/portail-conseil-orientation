@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { APP_DOWNLOAD_URL } from '@/lib/app-links';
+import { WHATSAPP_CHANNEL_URL } from '@/lib/contact';
 import {
   EnvelopeIcon,
   PhoneIcon,
@@ -132,6 +133,21 @@ export function Footer() {
                 <AcademicCapIcon className="w-4 h-4 text-[#3B9DF8]" />
                 <span>Explorer les universités</span>
               </Link>
+
+              <a
+                href={WHATSAPP_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-900/30 transition-all duration-200 min-h-[48px]"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 flex-shrink-0">
+                  <path
+                    fill="currentColor"
+                    d="M12 2a10 10 0 0 0-8.66 15L2 22l5.13-1.34A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.13l-.29-.17-3.05.8.82-2.98-.18-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8Zm4.35-5.04c-.24-.12-1.43-.7-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.96-.14.17-.28.19-.52.07-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.38-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.15.2-.57.2-1.06.14-1.15-.06-.09-.22-.14-.46-.26Z"
+                  />
+                </svg>
+                <span>Chaîne WhatsApp</span>
+              </a>
             </div>
           </div>
         </div>
